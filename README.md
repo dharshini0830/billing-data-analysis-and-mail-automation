@@ -19,8 +19,6 @@ It uses Python and MySQL to perform billing analysis, generate reports, visualiz
 ## 🛠️ Technologies Used
 
 - Python 3.13
-- MySQL
-- MySQL Connector
 - Pandas
 - Matplotlib
 - JSON
@@ -58,11 +56,11 @@ bill_service_item/
 - Branch-wise revenue
 - Highest sales return
 
-### 2. SQL Query Execution
+### 2. python Execution
 
-- SQL queries are written and executed directly within Python modules.
+- Python df are written and executed directly within Python modules.
 - Common database operations are handled through `common_utils.py`.
-- Query results are fetched and displayed in a structured format.
+- Results are fetched and displayed in a structured format.
 
 ### 3. Data Visualization
 
@@ -74,9 +72,8 @@ bill_service_item/
 
 The `common_utils.py` file contains reusable functions for:
 
-- Database connectivity.
-- Executing SQL queries.
-- Fetching query results.
+- Executing Python files.
+- Fetching results.
 - Displaying formatted tables.
 - Sending automated emails.
 - Handling errors.
@@ -96,8 +93,6 @@ Email configuration is maintained separately in `mail.json`.
 ## 📋 Prerequisites
 
 - Python 3.13
-- MySQL Server
-- MySQL database with the required billing table.
 
 Install the required Python libraries:
 
