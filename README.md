@@ -1,19 +1,19 @@
-# Billing Analytics System
+# Billing Analytics and Email Automation
 
 ## 📌 Project Overview
 
-The Billing Analytics System is a Python and SQL-based project developed to analyze billing data and generate meaningful business insights.
+The Billing Analytics and Email Automation System is a Python-based project designed to analyze billing data, generate business insights, and automate email notifications.
 
-It helps identify billing trends, branch-wise performance, revenue patterns, and sales returns. The project also includes automated email notifications to report successful execution and runtime errors.
+It uses Python and MySQL to perform billing analysis, generate reports, visualize trends, and send automated email notifications for project execution status and runtime errors.
 
 ## 🎯 Objectives
 
-- Analyze billing data using SQL queries.
+- Analyze billing data using SQL queries executed through Python.
 - Calculate total bill counts and revenue.
 - Generate branch-wise and date-wise reports.
 - Identify highest sales returns.
-- Visualize billing analytics using charts.
-- Send automated email notifications.
+- Visualize billing trends using charts.
+- Automate email notifications.
 - Handle runtime errors and report them through email.
 
 ## 🛠️ Technologies Used
@@ -44,26 +44,36 @@ bill_service_item/
 │
 ├── visualizations.py
 ├── billing_data.csv
-│
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ## ⚙️ Key Features
 
 ### 1. Billing Analysis
+
 - Total bill count
 - Branch-wise bill count
 - Date-wise revenue
 - Branch-wise revenue
 - Highest sales return
 
-### 2. Data Visualization
-- Generates charts to represent billing trends.
-- Helps understand revenue distribution.
-- Provides visual insights into branch performance.
+### 2. SQL Query Execution
 
-### 3. Common Utility Module
+- SQL queries are written and executed directly within Python modules.
+- Common database operations are handled through `common_utils.py`.
+- Query results are fetched and displayed in a structured format.
+
+### 3. Data Visualization
+
+- Generates charts to represent billing trends.
+- Visualizes revenue distribution.
+- Provides insights into branch performance.
+
+### 4. Common Utility Module
+
 The `common_utils.py` file contains reusable functions for:
+
 - Database connectivity.
 - Executing SQL queries.
 - Fetching query results.
@@ -71,17 +81,23 @@ The `common_utils.py` file contains reusable functions for:
 - Sending automated emails.
 - Handling errors.
 
-### 4. Email Automation
-The system sends automated email notifications for:
+### 5. Email Automation
+
+Automated email notifications are sent for:
+
 - Project execution start.
 - Successful project completion.
 - Runtime errors and exceptions.
+
+HTML email formatting is used to present notification details clearly.
 
 Email configuration is maintained separately in `mail.json`.
 
 ## 📋 Prerequisites
 
-Install Python and MySQL before running the project.
+- Python 3.13
+- MySQL Server
+- MySQL database with the required billing table.
 
 Install the required Python libraries:
 
@@ -97,17 +113,17 @@ pip install mysql-connector-python pandas matplotlib
 git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
-2. Navigate to the project folder:
+2. Navigate to the project directory:
 
 ```bash
 cd bill_service_item
 ```
 
-3. Configure your database connection details.
+3. Configure database connection details.
 
 4. Configure email settings in `mail.json`.
 
-5. Run the main analysis file:
+5. Execute the main Python file:
 
 ```bash
 python analysis.py
@@ -115,18 +131,18 @@ python analysis.py
 
 ## 📊 Expected Output
 
-- Billing analysis reports.
-- Branch-wise and date-wise revenue details.
-- Total bill count.
+- Total billing reports.
+- Branch-wise billing analysis.
+- Date-wise revenue reports.
 - Sales return analysis.
 - Data visualization charts.
 - Automated email notifications.
 
 ## 🔐 Security
 
-- Database and email credentials are maintained separately from the main Python scripts.
-- Configuration files containing passwords and sensitive information should not be uploaded to public GitHub repositories.
-- Use `.gitignore` to exclude sensitive configuration files.
+- Database and email credentials are maintained separately.
+- Sensitive configuration files should not be uploaded to public GitHub repositories.
+- `.gitignore` is used to exclude files containing credentials.
 
 ## 👩‍💻 Author
 
