@@ -1,102 +1,181 @@
 
-import csv
+import pandas as pd
 import random
+import calendar
 from datetime import date
 
-# 1. Branch names
+# Reproducible random data
+random.seed(42)
+
+# Monthly row counts (Total = 6000)
+monthly_row_counts = {
+    (2025, 4): 400,
+    (2025, 5): 430,
+    (2025, 6): 450,
+    (2025, 7): 420,
+    (2025, 8): 480,
+    (2025, 9): 450,
+    (2025, 10): 500,
+    (2025, 11): 460,
+    (2025, 12): 500,
+    (2026, 1): 450,
+    (2026, 2): 480,
+    (2026, 3): 500,
+    (2026, 4): 480
+}
+
+# Hospital branches
 branches = [
     "Chennai",
-    "Banglore",
-    "Pune",
     "Coimbatore",
-    "Mumbai",
-    "Kochi",
     "Madurai",
-    "Mysore",
-    "Salem"
+    "Trichy",
+    "Salem",
+    "Pune",
+    "Mumbai",
+    "Bangalore",
+    "Kochi"
 ]
 
-# 2. Products and services
-items = [
-    "RAM",
-    "Processor",
-    "Motherboard",
-    "HDD",
-    "SSD",
-    "Keyboard",
-    "Mouse",
-    "SMPS",
-    "Monitor",
-    "Printer",
-    "USB Cable",
-    "HDMI Cable",
-    "Router",
-    "Network Cable",
-    "Laptop Bag",
-    "External Drive",
-    "Ink Cartridge",
-    "Graphics Card",
-    "CPU Cabinet",
-    "Cooling Fan",
-    "Power Supply",
-    "Wi-Fi Adapter",
-    "Laptop Battery",
-    "Computer Repair Service"
-]
+# Eye hospital treatments, tests, equipment and products
+services = {
+    "Eye Consultation": (300, 800),
+    "Follow-up Consultation": (200, 500),
+    "Cataract Surgery": (20000, 45000),
+    "LASIK Surgery": (25000, 60000),
+    "Retina Surgery": (30000, 75000),
+    "Glaucoma Treatment": (5000, 20000),
+    "OCT Scan": (1500, 3500),
+    "Retina Scan": (1000, 2500),
+    "Eye Pressure Test": (300, 800),
+    "Visual Field Test": (800, 1800),
+    "Fundus Photography": (1000, 2000),
+    "Intraocular Lens (IOL)": (4000, 15000),
+    "Surgical Kit": (1500, 5000),
+    "Eye Patches": (100, 300),
+    "Sterile Eye Drops": (150, 600),
+    "Contact Lens": (500, 2500),
+    "Spectacle Frame": (500, 3000),
+    "Prescription Lens": (800, 4000),
+    "Sunglasses": (700, 3500),
+    "Reading Glasses": (500, 2500)
+}
 
-# 3. Billing status
+# statuses
 statuses = [
     "Sales",
     "Sales Returned"
 ]
 
-# 4. Generate 1000 records
+# Random number of services per bill
+# 1, 2, 3, 4 or 5 rows
+bill_row_counts = [1, 2, 3, 4, 5]
+bill_row_weights = [20, 35, 25, 15, 5]
+
 rows = []
 
-for bill in range(500):
+record_id = 1
+bill_id = 1
 
-    bill_number = 1001 + bill
+# Generate data month by month
+for (year, month), row_count in monthly_row_counts.items():
 
-    branch = random.choice(branches)
+    last_day = calendar.monthrange(year, month)[1]
 
-    amount1 = random.randrange(300, 9001, 50)
-    amount2 = random.randrange(300, 9001, 50)
+    remaining_rows = row_count
 
-    total_amount = amount1 + amount2
+    while remaining_rows > 0:
 
-    for item_no, net_amount in enumerate([amount1, amount2]):
+        # Random number of rows for this bill
+        item_count = random.choices(
+            bill_row_counts,
+            weights=bill_row_weights,
+            k=1
+        )[0]
 
-        record_id = 101 + (bill * 2) + item_no
+        # Ensure monthly row limit is not exceeded
+        item_count = min(item_count, remaining_rows)
 
-        bill_id = 5001 + (bill * 2) + item_no
-
-        day = random.randint(1, 30)
-
+        # Random bill date
         bill_date = date(
-            2026, 11, day
-        ).strftime("%d-%m-%Y")
+            year,
+            month,
+            random.randint(1, last_day)
+        )
 
-        item = random.choice(items)
+        bill_number = f"BILL-{bill_id:05d}"
 
-        quantity = random.randint(1, 3)
+        branch = random.choice(branches)
 
-        status = random.choice(statuses)
+        # Select different services for the same bill
+        selected_services = random.sample(
+            list(services.keys()),
+            item_count
+        )
 
-        rows.append([
-            record_id,
-            bill_date,
-            bill_number,
-            bill_id,
-            branch,
-            net_amount,
-            quantity,
-            total_amount,
-            item,
-            status
-        ])
+        bill_items = []
 
-# 5. Column headings
-headers = [
+        for service in selected_services:
+
+            min_price, max_price = services[service]
+
+            # Quantity rules
+            if (
+                "Surgery" in service
+                or "Test" in service
+                or "Scan" in service
+            ):
+                quantity = 1
+            else:
+                quantity = random.randint(1, 2)
+
+            unit_price = random.randint(
+                min_price,
+                max_price
+            )
+
+            net_amount = quantity * unit_price
+
+            bill_items.append({
+                "Id": record_id,
+                "Date": bill_date.strftime("%d-%m-%Y"),
+                "Bill Number": bill_number,
+                "Bill Id": bill_id,
+                "Branch": branch,
+                "Net amount": net_amount,
+                "Item quantity": quantity,
+                "Item_r_service": service
+            })
+
+            record_id += 1
+
+        # Calculate total bill amount
+        total_amount = sum(
+            item["Net amount"]
+            for item in bill_items
+        )
+
+        # One payment status per bill
+        status = random.choices(
+            statuses,
+            weights=[85, 15],
+            k=1
+        )[0]
+
+        # Add bill items to dataset
+        for item in bill_items:
+
+            item["Total amount"] = total_amount
+            item["Status"] = status
+
+            rows.append(item)
+
+        bill_id += 1
+        remaining_rows -= item_count
+
+
+# Original column names and order
+columns = [
     "Id",
     "Date",
     "Bill Number",
@@ -109,40 +188,93 @@ headers = [
     "Status"
 ]
 
-# 6. Create CSV file
-with open(
-    "billing_data.csv",
-    "w",
-    newline="",
-    encoding="utf-8"
-) as file:
+# Create DataFrame
+df = pd.DataFrame(rows, columns=columns)
 
-    writer = csv.writer(file)
+# Save CSV
+df.to_csv("billing_data.csv", index=False)
 
-    writer.writerow(headers)
+# -----------------------------
+# DATA VALIDATION
+# -----------------------------
 
-    writer.writerows(rows)
+print("\nEye Hospital Billing Dataset Generated Successfully!")
 
-# 7. Display output
-print("================================")
-print(" BILLING DATA GENERATED SUCCESSFULLY")
-print("================================")
-
-print("Total records:", len(rows))
-print("Total bills:", 500)
+print("\nTotal rows:", len(df))
 
 print(
-    "Unique IDs:",
-    len(set(row[0] for row in rows))
+    "Unique bills:",
+    df["Bill Number"].nunique()
 )
 
 print(
-    "Unique Bill IDs:",
-    len(set(row[3] for row in rows))
+    "Unique records:",
+    df["Id"].nunique()
 )
 
-print("Branches used:", ", ".join(branches))
+print("\nDate range:")
 
-print("File created: billing_data.csv")
+dates = pd.to_datetime(
+    df["Date"],
+    format="%d-%m-%Y"
+)
 
-print("================================")
+print(dates.min().strftime("%d-%m-%Y"))
+print(dates.max().strftime("%d-%m-%Y"))
+
+# Monthly row count
+df["Month"] = dates.dt.strftime("%B %Y")
+
+print("\nMonthly row count:")
+
+print(
+    df.groupby("Month").size()
+)
+
+# Rows per bill
+print("\nRows per bill distribution:")
+
+print(
+    df.groupby("Bill Number")
+    .size()
+    .value_counts()
+    .sort_index()
+)
+
+# Branch-wise bill count
+print("\nBranch-wise bill count:")
+
+print(
+    df.groupby("Branch")["Bill Number"]
+    .nunique()
+    .sort_values(ascending=False)
+)
+
+# Service-wise revenue
+print("\nService-wise revenue:")
+
+print(
+    df.groupby("Item_r_service")["Net amount"]
+    .sum()
+    .sort_values(ascending=False)
+)
+
+# Payment status distribution
+print("\nPayment status distribution:")
+
+print(
+    df.groupby("Status")["Bill Number"]
+    .nunique()
+)
+
+# Dataset preview
+print("\nDataset preview:")
+
+print(df.head())
+
+# Final validation
+assert len(df) == 6000
+assert df["Id"].nunique() == 6000
+assert df["Bill Number"].notna().all()
+
+print("\nAll validation checks passed!")

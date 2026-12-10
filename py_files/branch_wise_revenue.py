@@ -1,55 +1,60 @@
 
-from common_utils import fetch_query_results, print_table
+from py_files.common_utils import load_billing_data, print_table
 
 
-def branch_wise_highest_revenue():
+def branch_wise_revenue():
+
+    # LOAD BILLING DATA
+    df = load_billing_data()
+
+    # FILTER SALES RECORDS
+    sales_df = df[df["Status"] == "Sales"].copy()
+
+    # BRANCH-WISE REVENUE
+    branch_revenue = (
+        sales_df.groupby("Branch")["Net amount"]
+        .sum()
+        .reset_index(name="net_revenue")
+    )
 
     # TOP 10 BRANCH-WISE REVENUE
-    top_query = """
-    SELECT
-        Branch,
-        SUM(`Net amount`) AS net_revenue,
-        DENSE_RANK() OVER (
-            ORDER BY SUM(`Net amount`) DESC
-        ) AS revenue_rank
-    FROM billing_data
-    WHERE Status = 'Sales'
-    GROUP BY Branch
-    ORDER BY net_revenue DESC
-    LIMIT 10;
-    """
+    top_10 = (
+        branch_revenue
+        .sort_values(by="net_revenue", ascending=False)
+        .head(10)
+        .copy()
+    )
 
-    headers, results = fetch_query_results(top_query)
+    top_10["revenue_rank"] = (
+        top_10["net_revenue"]
+        .rank(method="dense", ascending=False)
+        .astype(int)
+    )
 
     print_table(
         "TOP 10 BRANCH-WISE REVENUE",
-        headers,
-        results
+        top_10
     )
 
     # BOTTOM 10 BRANCH-WISE REVENUE
-    bottom_query = """
-    SELECT
-        Branch,
-        SUM(`Net amount`) AS net_revenue,
-        DENSE_RANK() OVER (
-            ORDER BY SUM(`Net amount`) ASC
-        ) AS revenue_rank
-    FROM billing_data
-    WHERE Status = 'Sales'
-    GROUP BY Branch
-    ORDER BY net_revenue ASC
-    LIMIT 10;
-    """
+    bottom_10 = (
+        branch_revenue
+        .sort_values(by="net_revenue", ascending=True)
+        .head(10)
+        .copy()
+    )
 
-    headers, results = fetch_query_results(bottom_query)
+    bottom_10["revenue_rank"] = (
+        bottom_10["net_revenue"]
+        .rank(method="dense", ascending=True)
+        .astype(int)
+    )
 
     print_table(
         "BOTTOM 10 BRANCH-WISE REVENUE",
-        headers,
-        results
+        bottom_10
     )
 
 
 if __name__ == "__main__":
-    branch_wise_highest_revenue()
+    branch_wise_revenue()

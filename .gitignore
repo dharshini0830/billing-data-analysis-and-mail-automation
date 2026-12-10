@@ -1,7 +1,5 @@
+mail.json
 config.json
 .env
-secrets.toml
 __pycache__/
 *.pyc
-venv/
-.venv/

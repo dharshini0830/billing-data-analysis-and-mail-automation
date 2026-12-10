@@ -1,53 +1,55 @@
 
-from common_utils import fetch_query_results, print_table
+from py_files.common_utils import load_billing_data, print_table
 
 
 def highest_sales_return():
 
-    # TOP 10 DATES WITH HIGHEST SALES RETURNS
-    top_query = """
-    SELECT
-        `Date`,
-        SUM(`Net amount`) AS return_amount,
-        DENSE_RANK() OVER (
-            ORDER BY SUM(`Net amount`) DESC
-        ) AS return_rank
-    FROM billing_data
-    WHERE Status = 'Sales Returned'
-    GROUP BY `Date`
-    ORDER BY return_amount DESC
-    LIMIT 10;
-    """
+    # LOAD BILLING DATA
+    df = load_billing_data()
 
-    headers, results = fetch_query_results(top_query)
-
-    print_table(
-        "TOP 10 DATES WITH HIGHEST SALES RETURNS",
-        headers,
-        results
+    # BRANCH-WISE UNIQUE BILL COUNT
+    branch_bill_count = (
+        df.groupby("Branch")["Bill Number"]
+        .nunique()
+        .reset_index(name="total_bills")
     )
 
-    # BOTTOM 10 DATES WITH LOWEST SALES RETURNS
-    bottom_query = """
-    SELECT
-        `Date`,
-        SUM(`Net amount`) AS return_amount,
-        DENSE_RANK() OVER (
-            ORDER BY SUM(`Net amount`) ASC
-        ) AS return_rank
-    FROM billing_data
-    WHERE Status = 'Sales Returned'
-    GROUP BY `Date`
-    ORDER BY return_amount ASC
-    LIMIT 10;
-    """
+    # TOP 10
+    top_10 = (
+        branch_bill_count
+        .sort_values(by="total_bills", ascending=False)
+        .head(10)
+        .copy()
+    )
 
-    headers, results = fetch_query_results(bottom_query)
+    top_10["bill_rank"] = (
+        top_10["total_bills"]
+        .rank(method="dense", ascending=False)
+        .astype(int)
+    )
 
     print_table(
-        "BOTTOM 10 DATES WITH LOWEST SALES RETURNS",
-        headers,
-        results
+        "TOP 10 BRANCHES WITH HIGHEST BILL COUNT",
+        top_10
+    )
+
+    # BOTTOM 10
+    bottom_10 = (
+        branch_bill_count
+        .sort_values(by="total_bills", ascending=True)
+        .head(10)
+        .copy()
+    )
+
+    bottom_10["bill_rank"] = (
+        bottom_10["total_bills"]
+        .rank(method="dense", ascending=True)
+        .astype(int)
+    )
+
+    print_table(
+        "BOTTOM 10 BRANCHES WITH LOWEST BILL COUNT",
+        bottom_10
     )
 
 
