@@ -1,150 +1,149 @@
-# Billing Analytics and Email Automation
+# Billing Analytics and Mail Automation
 
-## 📌 Project Overview
+## Project Overview
 
-The Billing Analytics and Email Automation System is a Python-based project designed to analyze billing data, generate business insights, and automate email notifications.
+Billing Analytics and Mail Automation is a Python-based project designed to analyze billing data, generate meaningful visualizations, and automatically send email notifications about the execution status.
 
-It uses Python and MySQL to perform billing analysis, generate reports, visualize trends, and send automated email notifications for project execution status and runtime errors.
+The project processes billing data using Pandas, generates analytical charts using Matplotlib, and provides an interactive dashboard using Streamlit. Docker is used to containerize the application for easier deployment and sharing.
 
-## 🎯 Objectives
+## Features
 
-- Analyze billing data using SQL queries executed through Python.
-- Calculate total bill counts and revenue.
-- Generate branch-wise and date-wise reports.
-- Identify highest sales returns.
-- Visualize billing trends using charts.
-- Automate email notifications.
-- Handle runtime errors and report them through email.
+- **Billing Data Analysis:** Processes billing data and generates useful analytical insights.
+- **Data Visualization:** Creates charts and graphical reports using Matplotlib.
+- **Interactive Dashboard:** Displays billing analytics through a Streamlit dashboard.
+- **Email Automation:** Sends email notifications when the analysis starts, completes, or encounters an error.
+- **Error Handling:** Handles execution errors and sends failure notifications.
+- **Execution Logging:** Maintains execution logs for monitoring application activity.
+- **Docker Support:** Packages the application into a Docker image.
+- **Cloud Deployment:** Supports deployment through Render.
 
-## 🛠️ Technologies Used
+## Technologies Used
 
-- Python 3.13
+- Python
 - Pandas
 - Matplotlib
-- JSON
-- SMTP (Email Automation)
+- Streamlit
+- Docker
+- HTML (for email formatting)
+- Git and GitHub
+- Render
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 bill_service_item/
 │
 ├── analysis.py
-├── common_utils.py
-├── config.json
-├── mail.json
-│
-├── date_wise_revenue.py
-├── branch_wise_revenue.py
-├── highest_sales_return.py
-├── total_bill_count.py
-├── branch_wise_bill_count.py
-│
-├── visualizations.py
 ├── billing_data.csv
-├── README.md
-└── .gitignore
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+├── .dockerignore
+│
+├── py_files/
+│   ├── __init__.py
+│   └── common_utils.py
+│
+├── log/
+│   └── billing_execution.log
+│
+├── json/
+│   └── mail.json
+│
+└── visualizations/
+    ├── dashboard.py
+    ├── visualizations.py
+    └── generated_charts/
 ```
 
-## ⚙️ Key Features
+## How It Works
 
-### 1. Billing Analysis
+1. The application reads billing data from the CSV file.
+2. Python processes and analyzes the billing information.
+3. Pandas is used for data manipulation and analysis.
+4. Matplotlib generates analytical charts.
+5. Streamlit displays the results through an interactive dashboard.
+6. Email automation sends execution status notifications.
+7. Execution details and errors are maintained in log files.
 
-- Total bill count
-- Branch-wise bill count
-- Date-wise revenue
-- Branch-wise revenue
-- Highest sales return
+## Installation and Execution
 
-### 2. python Execution
-
-- Python df are written and executed directly within Python modules.
-- Common database operations are handled through `common_utils.py`.
-- Results are fetched and displayed in a structured format.
-
-### 3. Data Visualization
-
-- Generates charts to represent billing trends.
-- Visualizes revenue distribution.
-- Provides insights into branch performance.
-
-### 4. Common Utility Module
-
-The `common_utils.py` file contains reusable functions for:
-
-- Executing Python files.
-- Fetching results.
-- Displaying formatted tables.
-- Sending automated emails.
-- Handling errors.
-
-### 5. Email Automation
-
-Automated email notifications are sent for:
-
-- Project execution start.
-- Successful project completion.
-- Runtime errors and exceptions.
-
-HTML email formatting is used to present notification details clearly.
-
-Email configuration is maintained separately in `mail.json`.
-
-## 📋 Prerequisites
-
-- Python 3.13
-
-Install the required Python libraries:
+### 1. Clone the Repository
 
 ```bash
-pip install mysql-connector-python pandas matplotlib
+git clone https://github.com/dharshini0830/billing-data-analysis-and-mail-automation.git
 ```
 
-## ▶️ How to Run
-
-1. Clone the repository:
+### 2. Navigate to the Project Directory
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+cd billing-data-analysis-and-mail-automation
 ```
 
-2. Navigate to the project directory:
+### 3. Install Dependencies
 
 ```bash
-cd bill_service_item
+pip install -r requirements.txt
 ```
 
-3. Configure database connection details.
+### 4. Configure Email Settings
 
-4. Configure email settings in `mail.json`.
+Configure your email credentials securely using the application's expected configuration.
 
-5. Execute the main Python file:
+Do not upload email passwords or app passwords to GitHub.
+
+### 5. Run the Streamlit Dashboard
 
 ```bash
-python analysis.py
+streamlit run visualizations/dashboard.py
 ```
 
-## 📊 Expected Output
+## Docker Deployment
 
-- Total billing reports.
-- Branch-wise billing analysis.
-- Date-wise revenue reports.
-- Sales return analysis.
-- Data visualization charts.
-- Automated email notifications.
+### Build Docker Image
 
-## 🔐 Security
+```bash
+docker build -t billing-analytics .
+```
 
-- Database and email credentials are maintained separately.
-- Sensitive configuration files should not be uploaded to public GitHub repositories.
-- `.gitignore` is used to exclude files containing credentials.
+### Run Docker Container
 
-## 👩‍💻 Author
+```bash
+docker run -p 8501:8501 billing-analytics
+```
+
+Open the application in your browser:
+
+```text
+http://localhost:8501
+```
+
+## Cloud Deployment
+
+The application can be deployed on Render using a Docker-based Web Service.
+
+1. Push the project to GitHub.
+2. Connect the GitHub repository to Render.
+3. Select Docker as the runtime.
+4. Configure the required environment variables or secret files.
+5. Deploy the application.
+
+## Security
+
+- Email credentials should be stored securely.
+- Sensitive configuration files must not be committed to GitHub.
+- Use environment variables or Render secret files for deployment credentials.
+
+## Future Enhancements
+
+- Additional billing performance metrics.
+- More interactive dashboard filters.
+- Downloadable analytical reports.
+- Improved email notification templates.
+- Enhanced dashboard design.
+
+## Author
 
 **Dharshini Mary J**
 
-Artificial Intelligence and Data Science
-
-## 📄 License
-
-This project is developed for learning and analytical purposes.
+B.Tech – Artificial Intelligence and Data Science
