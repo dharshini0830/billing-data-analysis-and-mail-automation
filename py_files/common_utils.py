@@ -21,9 +21,9 @@ from html import escape
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-CSV_FILE = BASE_DIR / "visualizations" / "billing_data.csv"
+CSV_FILE = BASE_DIR / "billing_data.csv"
 
-MAIL_CONFIG = BASE_DIR / "mail.json"
+MAIL_CONFIG = BASE_DIR / "json" / "mail.json"
 
 
 # ==================================================

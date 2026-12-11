@@ -1,0 +1,19 @@
+
+services:
+  analysis:
+    build: .
+    container_name: billing_analysis
+    command: python analysis.py
+    volumes:
+      - ./json:/app/json:ro
+      - ./log:/app/log
+      - ./visualizations/generated_charts:/app/visualizations/generated_charts
+    restart: "no"
+
+  dashboard:
+    build: .
+    container_name: billing_dashboard
+    command: streamlit run visualizations/dashboard.py --server.address=0.0.0.0 --server.port=8501
+    ports:
+      - "8501:8501"
+    restart: unless-stopped

@@ -1,21 +1,119 @@
 
+from pathlib import Path
+
 import pandas as pd
+import matplotlib
+
+# Use a non-GUI backend (suitable for Docker)
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 from matplotlib.ticker import FuncFormatter
 
-from py_files.common_utils import fetch_query_results
+
+# ==================================================
+# PROJECT PATHS
+# ==================================================
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+CSV_FILE = BASE_DIR / "billing_data.csv"
+
+OUTPUT_DIR = BASE_DIR / "visualizations" / "generated_charts"
+
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+# ==================================================
+# LOAD BILLING DATA
+# ==================================================
+
+def load_billing_data():
+
+    if not CSV_FILE.exists():
+        raise FileNotFoundError(
+            f"Dataset not found: {CSV_FILE}"
+        )
+
+    df = pd.read_csv(CSV_FILE)
+
+    # Clean column names
+    df.columns = df.columns.str.strip()
+
+    required_columns = [
+        "Date",
+        "Bill Number",
+        "Branch",
+        "Net amount",
+        "Item quantity",
+        "Total amount",
+        "Item_r_service",
+        "Status"
+    ]
+
+    missing_columns = [
+        column for column in required_columns
+        if column not in df.columns
+    ]
+
+    if missing_columns:
+        raise ValueError(
+            f"Missing columns: {missing_columns}"
+        )
+
+    # Convert date
+    df["Date"] = pd.to_datetime(
+        df["Date"].astype(str).str.strip(),
+        format="%d-%m-%Y",
+        errors="coerce"
+    )
+
+    # Convert numeric columns
+    numeric_columns = [
+        "Net amount",
+        "Total amount",
+        "Item quantity"
+    ]
+
+    for column in numeric_columns:
+        df[column] = pd.to_numeric(
+            df[column],
+            errors="coerce"
+        )
+
+    # Clean text columns
+    text_columns = [
+        "Bill Number",
+        "Branch",
+        "Item_r_service",
+        "Status"
+    ]
+
+    for column in text_columns:
+        df[column] = (
+            df[column]
+            .astype("string")
+            .str.strip()
+        )
+
+    # Remove invalid dates
+    df = df.dropna(subset=["Date"])
+
+    if df.empty:
+        raise ValueError("No valid billing records found.")
+
+    print("\nBilling data loaded successfully!")
+    print("Total records:", len(df))
+
+    return df
 
 
 # ==================================================
 # COMMON HELPER FUNCTIONS
 # ==================================================
 
-def get_dataframe(query, title):
-
-    headers, results = fetch_query_results(query)
-
-    df = pd.DataFrame(results, columns=headers)
+def print_dataframe(title, df):
 
     print("\n" + "=" * 55)
     print(title)
@@ -26,39 +124,6 @@ def get_dataframe(query, title):
         print(df.head(5).to_string(index=False))
     else:
         print("No data returned.")
-
-    return df
-
-
-def convert_date_column(df, column, date_format=None):
-
-    if df.empty:
-        return df
-
-    df = df.copy()
-
-    df[column] = pd.to_datetime(
-        df[column],
-        format=date_format,
-        errors="coerce"
-    )
-
-    return df
-
-
-def convert_numeric_column(df, column):
-
-    if df.empty:
-        return df
-
-    df = df.copy()
-
-    df[column] = pd.to_numeric(
-        df[column],
-        errors="coerce"
-    )
-
-    return df
 
 
 def format_date_axis(ax):
@@ -81,14 +146,18 @@ def format_date_axis(ax):
 def format_number_axis(ax):
 
     ax.yaxis.set_major_formatter(
-        FuncFormatter(lambda x, _: f"{x:,.0f}")
+        FuncFormatter(
+            lambda x, _: f"{x:,.0f}"
+        )
     )
 
 
 def format_amount_axis(ax):
 
     ax.yaxis.set_major_formatter(
-        FuncFormatter(lambda x, _: f"{x:,.2f}")
+        FuncFormatter(
+            lambda x, _: f"{x:,.2f}"
+        )
     )
 
 
@@ -98,11 +167,6 @@ def combine_top_services(df, value_column, top_n=8):
         return df
 
     df = df.copy()
-
-    df[value_column] = pd.to_numeric(
-        df[value_column],
-        errors="coerce"
-    ).fillna(0)
 
     top = df.nlargest(
         top_n,
@@ -138,7 +202,8 @@ def add_pie_chart(
     donut=False
 ):
 
-    if df.empty:
+    if df.empty or df[value_column].sum() <= 0:
+
         ax.set_title(title)
         ax.text(
             0.5, 0.5,
@@ -149,23 +214,9 @@ def add_pie_chart(
         )
         return
 
-    values = pd.to_numeric(
-        df[value_column],
-        errors="coerce"
-    ).fillna(0)
+    values = df[value_column]
 
     labels = df[label_column].astype(str)
-
-    if values.sum() <= 0:
-        ax.set_title(title)
-        ax.text(
-            0.5, 0.5,
-            "No data available",
-            ha="center",
-            va="center",
-            transform=ax.transAxes
-        )
-        return
 
     wedges, _, _ = ax.pie(
         values,
@@ -209,6 +260,7 @@ def add_branch_bar_chart(
 ):
 
     if df.empty:
+
         ax.set_title(title)
         ax.text(
             0.5, 0.5,
@@ -225,19 +277,9 @@ def add_branch_bar_chart(
 
     if df.empty:
         ax.set_title(title)
-        ax.text(
-            0.5, 0.5,
-            "No data available",
-            ha="center",
-            va="center",
-            transform=ax.transAxes
-        )
         return
 
     df["Branch"] = df["Branch"].astype(str)
-
-    # Use numeric positions and explicitly set branch labels.
-    # This prevents branch names from being replaced by 0, 1, 2...
 
     positions = list(range(len(df)))
 
@@ -278,8 +320,7 @@ def show_no_data(ax, title):
     ax.set_title(title)
 
     ax.text(
-        0.5,
-        0.5,
+        0.5, 0.5,
         "No data available",
         ha="center",
         va="center",
@@ -312,175 +353,115 @@ def style_dashboard(fig, axes, title):
     )
 
 
+def save_dashboard(fig, filename):
+
+    output_path = OUTPUT_DIR / filename
+
+    fig.savefig(
+        output_path,
+        dpi=150,
+        bbox_inches="tight"
+    )
+
+    plt.close(fig)
+
+    print(f"\nChart saved: {output_path}")
+
+
 # ==================================================
 # REVENUE ANALYTICS
 # ==================================================
 
-def revenue_visualizations():
+def revenue_visualizations(df):
 
     # 1. DATE-WISE REVENUE
 
-    date_query = """
-    SELECT
-        STR_TO_DATE(
-            TRIM(`Date`),
-            '%d-%m-%Y'
-        ) AS bill_date,
-
-        SUM(`Net amount`) AS revenue
-
-    FROM billing_data
-
-    WHERE STR_TO_DATE(
-        TRIM(`Date`),
-        '%d-%m-%Y'
-    ) IS NOT NULL
-
-    GROUP BY bill_date
-    ORDER BY bill_date;
-    """
-
-    date_df = get_dataframe(
-        date_query,
-        "DATE-WISE REVENUE"
+    date_df = (
+        df.groupby("Date", as_index=False)
+        ["Net amount"]
+        .sum()
+        .rename(columns={
+            "Date": "bill_date",
+            "Net amount": "revenue"
+        })
+        .sort_values("bill_date")
     )
 
-    if not date_df.empty:
-
-        date_df = convert_date_column(
-            date_df,
-            "bill_date"
-        )
-
-        date_df = convert_numeric_column(
-            date_df,
-            "revenue"
-        )
-
-        date_df = date_df.dropna(
-            subset=["bill_date", "revenue"]
-        )
+    print_dataframe(
+        "DATE-WISE REVENUE",
+        date_df
+    )
 
     # 2. MONTH-WISE REVENUE
 
-    month_query = """
-    SELECT
-        DATE_FORMAT(
-            STR_TO_DATE(
-                TRIM(`Date`),
-                '%d-%m-%Y'
-            ),
-            '%Y-%m'
-        ) AS bill_month,
+    month_df = df.copy()
 
-        SUM(`Net amount`) AS revenue
-
-    FROM billing_data
-
-    WHERE STR_TO_DATE(
-        TRIM(`Date`),
-        '%d-%m-%Y'
-    ) IS NOT NULL
-
-    GROUP BY bill_month
-    ORDER BY bill_month;
-    """
-
-    month_df = get_dataframe(
-        month_query,
-        "MONTH-WISE REVENUE"
+    month_df["bill_month"] = (
+        month_df["Date"].dt.to_period("M")
+        .dt.to_timestamp()
     )
 
-    if not month_df.empty:
+    month_df = (
+        month_df.groupby("bill_month", as_index=False)
+        ["Net amount"]
+        .sum()
+        .rename(columns={"Net amount": "revenue"})
+        .sort_values("bill_month")
+    )
 
-        month_df = convert_date_column(
-            month_df,
-            "bill_month",
-            "%Y-%m"
-        )
-
-        month_df = convert_numeric_column(
-            month_df,
-            "revenue"
-        )
-
-        month_df = month_df.dropna(
-            subset=["bill_month", "revenue"]
-        )
+    print_dataframe(
+        "MONTH-WISE REVENUE",
+        month_df
+    )
 
     # 3. BRANCH-WISE REVENUE
 
-    branch_query = """
-    SELECT
-        Branch,
-        SUM(`Net amount`) AS revenue
-
-    FROM billing_data
-
-    GROUP BY Branch
-    ORDER BY revenue DESC;
-    """
-
-    branch_df = get_dataframe(
-        branch_query,
-        "BRANCH-WISE REVENUE"
+    branch_df = (
+        df.groupby("Branch", as_index=False)
+        ["Net amount"]
+        .sum()
+        .rename(columns={"Net amount": "revenue"})
+        .sort_values("revenue", ascending=False)
     )
 
-    if not branch_df.empty:
-
-        branch_df = convert_numeric_column(
-            branch_df,
-            "revenue"
-        )
+    print_dataframe(
+        "BRANCH-WISE REVENUE",
+        branch_df
+    )
 
     # 4. SERVICE-WISE REVENUE
 
-    service_query = """
-    SELECT
-        Item_r_service,
-        SUM(`Net amount`) AS revenue
-
-    FROM billing_data
-
-    GROUP BY Item_r_service
-    ORDER BY revenue DESC;
-    """
-
-    service_df = get_dataframe(
-        service_query,
-        "SERVICE-WISE REVENUE"
+    service_df = (
+        df.groupby("Item_r_service", as_index=False)
+        ["Net amount"]
+        .sum()
+        .rename(columns={"Net amount": "revenue"})
+        .sort_values("revenue", ascending=False)
     )
 
-    if not service_df.empty:
+    service_df = combine_top_services(
+        service_df,
+        "revenue"
+    )
 
-        service_df = combine_top_services(
-            service_df,
-            "revenue"
-        )
+    print_dataframe(
+        "SERVICE-WISE REVENUE",
+        service_df
+    )
 
     # 5. STATUS-WISE REVENUE
 
-    status_query = """
-    SELECT
-        Status,
-        SUM(`Net amount`) AS revenue
-
-    FROM billing_data
-
-    GROUP BY Status;
-    """
-
-    status_df = get_dataframe(
-        status_query,
-        "STATUS-WISE REVENUE"
+    status_df = (
+        df.groupby("Status", as_index=False)
+        ["Net amount"]
+        .sum()
+        .rename(columns={"Net amount": "revenue"})
     )
 
-    if not status_df.empty:
-
-        status_df = convert_numeric_column(
-            status_df,
-            "revenue"
-        )
+    print_dataframe(
+        "STATUS-WISE REVENUE",
+        status_df
+    )
 
     # ==================================================
     # CREATE REVENUE DASHBOARD
@@ -636,178 +617,99 @@ def revenue_visualizations():
         "EYE HOSPITAL - REVENUE ANALYTICS"
     )
 
-    return fig
+    save_dashboard(
+        fig,
+        "revenue_analytics.png"
+    )
 
 
 # ==================================================
 # BILL COUNT ANALYTICS
 # ==================================================
 
-def bill_count_visualizations():
+def bill_count_visualizations(df):
 
     # 1. DATE-WISE BILL COUNT
 
-    date_query = """
-    SELECT
-        STR_TO_DATE(
-            TRIM(`Date`),
-            '%d-%m-%Y'
-        ) AS bill_date,
-
-        COUNT(DISTINCT `Bill Number`) AS total_bills
-
-    FROM billing_data
-
-    WHERE STR_TO_DATE(
-        TRIM(`Date`),
-        '%d-%m-%Y'
-    ) IS NOT NULL
-
-    GROUP BY bill_date
-    ORDER BY bill_date;
-    """
-
-    date_df = get_dataframe(
-        date_query,
-        "DATE-WISE BILL COUNT"
+    date_df = (
+        df.groupby("Date")["Bill Number"]
+        .nunique()
+        .reset_index(name="total_bills")
+        .rename(columns={"Date": "bill_date"})
+        .sort_values("bill_date")
     )
 
-    if not date_df.empty:
-
-        date_df = convert_date_column(
-            date_df,
-            "bill_date"
-        )
-
-        date_df = convert_numeric_column(
-            date_df,
-            "total_bills"
-        )
-
-        date_df = date_df.dropna(
-            subset=["bill_date", "total_bills"]
-        )
+    print_dataframe(
+        "DATE-WISE BILL COUNT",
+        date_df
+    )
 
     # 2. MONTH-WISE BILL COUNT
 
-    month_query = """
-    SELECT
-        DATE_FORMAT(
-            STR_TO_DATE(
-                TRIM(`Date`),
-                '%d-%m-%Y'
-            ),
-            '%Y-%m'
-        ) AS bill_month,
+    monthly_data = df.copy()
 
-        COUNT(DISTINCT `Bill Number`) AS total_bills
-
-    FROM billing_data
-
-    WHERE STR_TO_DATE(
-        TRIM(`Date`),
-        '%d-%m-%Y'
-    ) IS NOT NULL
-
-    GROUP BY bill_month
-    ORDER BY bill_month;
-    """
-
-    month_df = get_dataframe(
-        month_query,
-        "MONTH-WISE BILL COUNT"
+    monthly_data["bill_month"] = (
+        monthly_data["Date"].dt.to_period("M")
+        .dt.to_timestamp()
     )
 
-    if not month_df.empty:
+    month_df = (
+        monthly_data.groupby("bill_month")["Bill Number"]
+        .nunique()
+        .reset_index(name="total_bills")
+        .sort_values("bill_month")
+    )
 
-        month_df = convert_date_column(
-            month_df,
-            "bill_month",
-            "%Y-%m"
-        )
-
-        month_df = convert_numeric_column(
-            month_df,
-            "total_bills"
-        )
-
-        month_df = month_df.dropna(
-            subset=["bill_month", "total_bills"]
-        )
+    print_dataframe(
+        "MONTH-WISE BILL COUNT",
+        month_df
+    )
 
     # 3. BRANCH-WISE BILL COUNT
 
-    branch_query = """
-    SELECT
-        Branch,
-        COUNT(DISTINCT `Bill Number`) AS total_bills
-
-    FROM billing_data
-
-    GROUP BY Branch
-    ORDER BY total_bills DESC;
-    """
-
-    branch_df = get_dataframe(
-        branch_query,
-        "BRANCH-WISE BILL COUNT"
+    branch_df = (
+        df.groupby("Branch")["Bill Number"]
+        .nunique()
+        .reset_index(name="total_bills")
+        .sort_values("total_bills", ascending=False)
     )
 
-    if not branch_df.empty:
-
-        branch_df = convert_numeric_column(
-            branch_df,
-            "total_bills"
-        )
+    print_dataframe(
+        "BRANCH-WISE BILL COUNT",
+        branch_df
+    )
 
     # 4. STATUS-WISE BILL COUNT
 
-    status_query = """
-    SELECT
-        Status,
-        COUNT(DISTINCT `Bill Number`) AS total_bills
-
-    FROM billing_data
-
-    GROUP BY Status;
-    """
-
-    status_df = get_dataframe(
-        status_query,
-        "STATUS-WISE BILL COUNT"
+    status_df = (
+        df.groupby("Status")["Bill Number"]
+        .nunique()
+        .reset_index(name="total_bills")
     )
 
-    if not status_df.empty:
-
-        status_df = convert_numeric_column(
-            status_df,
-            "total_bills"
-        )
+    print_dataframe(
+        "STATUS-WISE BILL COUNT",
+        status_df
+    )
 
     # 5. SERVICE-WISE BILL COUNT
 
-    service_query = """
-    SELECT
-        Item_r_service,
-        COUNT(DISTINCT `Bill Number`) AS total_bills
-
-    FROM billing_data
-
-    GROUP BY Item_r_service
-    ORDER BY total_bills DESC;
-    """
-
-    service_df = get_dataframe(
-        service_query,
-        "SERVICE-WISE BILL COUNT"
+    service_df = (
+        df.groupby("Item_r_service")["Bill Number"]
+        .nunique()
+        .reset_index(name="total_bills")
+        .sort_values("total_bills", ascending=False)
     )
 
-    if not service_df.empty:
+    service_df = combine_top_services(
+        service_df,
+        "total_bills"
+    )
 
-        service_df = combine_top_services(
-            service_df,
-            "total_bills"
-        )
+    print_dataframe(
+        "SERVICE-WISE BILL COUNT",
+        service_df
+    )
 
     # 6. DAILY BILL COUNT DISTRIBUTION
 
@@ -973,7 +875,10 @@ def bill_count_visualizations():
         "EYE HOSPITAL - BILL COUNT ANALYTICS"
     )
 
-    return fig
+    save_dashboard(
+        fig,
+        "bill_count_analytics.png"
+    )
 
 
 # ==================================================
@@ -982,14 +887,26 @@ def bill_count_visualizations():
 
 if __name__ == "__main__":
 
-    print("Generating Revenue Analytics...")
+    try:
 
-    revenue_fig = revenue_visualizations()
+        print("\nLoading billing dataset...")
 
-    print("Generating Bill Count Analytics...")
+        billing_df = load_billing_data()
 
-    bill_fig = bill_count_visualizations()
+        print("\nGenerating Revenue Analytics...")
 
-    print("Both dashboards are ready!")
+        revenue_visualizations(billing_df)
 
-    plt.show(block=True)
+        print("\nGenerating Bill Count Analytics...")
+
+        bill_count_visualizations(billing_df)
+
+        print("\nBoth dashboards generated successfully!")
+
+        print("\nOutput folder:", OUTPUT_DIR)
+
+    except Exception as error:
+
+        print("\nVisualization failed:", error)
+
+        raise

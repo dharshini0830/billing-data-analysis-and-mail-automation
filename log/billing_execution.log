@@ -80,3 +80,291 @@
 2026-12-10 12:04:50,836 - INFO - Completed module: date_wise_bill_count.py
 2026-12-10 12:04:50,837 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.036726
 2026-12-10 12:04:50,838 - INFO - All billing analytics modules completed successfully.
+2026-12-10 14:31:24,993 - INFO - Billing Analytics execution started.
+2026-12-10 14:31:25,011 - INFO - Started module: date_wise_revenue.py
+2026-12-10 14:31:25,748 - INFO - Completed module: date_wise_revenue.py
+2026-12-10 14:31:25,768 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.757363
+2026-12-10 14:31:25,778 - INFO - Started module: branch_wise_revenue.py
+2026-12-10 14:31:25,894 - INFO - Completed module: branch_wise_revenue.py
+2026-12-10 14:31:25,898 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.120126
+2026-12-10 14:31:25,907 - INFO - Started module: highest_sales_return.py
+2026-12-10 14:31:25,963 - INFO - Completed module: highest_sales_return.py
+2026-12-10 14:31:25,966 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.058975
+2026-12-10 14:31:25,971 - INFO - Started module: total_bill_count.py
+2026-12-10 14:31:25,997 - INFO - Completed module: total_bill_count.py
+2026-12-10 14:31:26,000 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.029408
+2026-12-10 14:31:26,002 - INFO - Started module: branch_wise_bill_count.py
+2026-12-10 14:31:26,052 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-10 14:31:26,061 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.059065
+2026-12-10 14:31:26,070 - INFO - Started module: month_wise_bill_count.py
+2026-12-10 14:31:26,137 - INFO - Completed module: month_wise_bill_count.py
+2026-12-10 14:31:26,150 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.079750
+2026-12-10 14:31:26,156 - INFO - Started module: status_wise_bill_count.py
+2026-12-10 14:31:26,202 - INFO - Completed module: status_wise_bill_count.py
+2026-12-10 14:31:26,235 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.079239
+2026-12-10 14:31:26,240 - INFO - Started module: date_wise_bill_count.py
+2026-12-10 14:31:26,389 - INFO - Completed module: date_wise_bill_count.py
+2026-12-10 14:31:26,397 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.157697
+2026-12-10 14:31:26,408 - INFO - All billing analytics modules completed successfully.
+2026-12-10 15:13:21,892 - INFO - Billing Analytics execution started.
+2026-12-10 15:13:21,900 - INFO - Started module: date_wise_revenue.py
+2026-12-10 15:13:22,338 - INFO - Completed module: date_wise_revenue.py
+2026-12-10 15:13:22,340 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.440679
+2026-12-10 15:13:22,343 - INFO - Started module: branch_wise_revenue.py
+2026-12-10 15:13:22,384 - INFO - Completed module: branch_wise_revenue.py
+2026-12-10 15:13:22,388 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.044834
+2026-12-10 15:13:22,391 - INFO - Started module: highest_sales_return.py
+2026-12-10 15:13:22,421 - INFO - Completed module: highest_sales_return.py
+2026-12-10 15:13:22,424 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.032180
+2026-12-10 15:13:22,427 - INFO - Started module: total_bill_count.py
+2026-12-10 15:13:22,441 - INFO - Completed module: total_bill_count.py
+2026-12-10 15:13:22,444 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.017591
+2026-12-10 15:13:22,450 - INFO - Started module: branch_wise_bill_count.py
+2026-12-10 15:13:22,471 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-10 15:13:22,474 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.023757
+2026-12-10 15:13:22,476 - INFO - Started module: month_wise_bill_count.py
+2026-12-10 15:13:22,525 - INFO - Completed module: month_wise_bill_count.py
+2026-12-10 15:13:22,527 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.050950
+2026-12-10 15:13:22,530 - INFO - Started module: status_wise_bill_count.py
+2026-12-10 15:13:22,549 - INFO - Completed module: status_wise_bill_count.py
+2026-12-10 15:13:22,552 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.021806
+2026-12-10 15:13:22,556 - INFO - Started module: date_wise_bill_count.py
+2026-12-10 15:13:22,601 - INFO - Completed module: date_wise_bill_count.py
+2026-12-10 15:13:22,604 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.047964
+2026-12-10 15:13:22,606 - INFO - All billing analytics modules completed successfully.
+2026-12-10 15:13:46,108 - ERROR - Success email could not be sent.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/smtplib.py", line 407, in getreply
+    line = self.file.readline(_MAXLINE + 1)
+  File "/usr/local/lib/python3.13/socket.py", line 723, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/ssl.py", line 1315, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/ssl.py", line 1149, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/analysis.py", line 111, in main
+    send_success_email(
+    ~~~~~~~~~~~~~~~~~~^
+        start_time=start_time,
+        ^^^^^^^^^^^^^^^^^^^^^^
+        end_time=end_time
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/py_files/common_utils.py", line 606, in send_success_email
+    send_email(
+    ~~~~~~~~~~^
+        subject="Billing Analytics - Success",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/py_files/common_utils.py", line 160, in send_email
+    server.sendmail(
+    ~~~~~~~~~~~~~~~^
+        sender_email,
+        ^^^^^^^^^^^^^
+        receiver_email,
+        ^^^^^^^^^^^^^^^
+        message.as_string()
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/smtplib.py", line 905, in sendmail
+    (code, resp) = self.data(msg)
+                   ~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 589, in data
+    (code, msg) = self.getreply()
+                  ~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 410, in getreply
+    raise SMTPServerDisconnected("Connection unexpectedly closed: "
+                                 + str(e))
+smtplib.SMTPServerDisconnected: Connection unexpectedly closed: The read operation timed out
+2026-12-10 15:22:49,184 - INFO - Billing Analytics execution started.
+2026-12-10 15:22:49,196 - INFO - Started module: date_wise_revenue.py
+2026-12-10 15:22:49,487 - INFO - Completed module: date_wise_revenue.py
+2026-12-10 15:22:49,493 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.296474
+2026-12-10 15:22:49,496 - INFO - Started module: branch_wise_revenue.py
+2026-12-10 15:22:49,562 - INFO - Completed module: branch_wise_revenue.py
+2026-12-10 15:22:49,569 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.072929
+2026-12-10 15:22:49,574 - INFO - Started module: highest_sales_return.py
+2026-12-10 15:22:49,612 - INFO - Completed module: highest_sales_return.py
+2026-12-10 15:22:49,618 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.044328
+2026-12-10 15:22:49,621 - INFO - Started module: total_bill_count.py
+2026-12-10 15:22:49,646 - INFO - Completed module: total_bill_count.py
+2026-12-10 15:22:49,650 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.028503
+2026-12-10 15:22:49,653 - INFO - Started module: branch_wise_bill_count.py
+2026-12-10 15:22:49,680 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-10 15:22:49,684 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.030450
+2026-12-10 15:22:49,690 - INFO - Started module: month_wise_bill_count.py
+2026-12-10 15:22:49,746 - INFO - Completed module: month_wise_bill_count.py
+2026-12-10 15:22:49,750 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.059955
+2026-12-10 15:22:49,754 - INFO - Started module: status_wise_bill_count.py
+2026-12-10 15:22:49,778 - INFO - Completed module: status_wise_bill_count.py
+2026-12-10 15:22:49,786 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.031816
+2026-12-10 15:22:49,789 - INFO - Started module: date_wise_bill_count.py
+2026-12-10 15:22:49,869 - INFO - Completed module: date_wise_bill_count.py
+2026-12-10 15:22:49,875 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.086686
+2026-12-10 15:22:49,879 - INFO - All billing analytics modules completed successfully.
+2026-12-11 04:19:16,945 - INFO - Billing Analytics execution started.
+2026-12-11 04:19:16,959 - INFO - Started module: date_wise_revenue.py
+2026-12-11 04:19:17,297 - INFO - Completed module: date_wise_revenue.py
+2026-12-11 04:19:17,416 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.457045
+2026-12-11 04:19:17,427 - INFO - Started module: branch_wise_revenue.py
+2026-12-11 04:19:17,544 - INFO - Completed module: branch_wise_revenue.py
+2026-12-11 04:19:17,555 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.128052
+2026-12-11 04:19:17,565 - INFO - Started module: highest_sales_return.py
+2026-12-11 04:19:17,619 - INFO - Completed module: highest_sales_return.py
+2026-12-11 04:19:17,643 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.077917
+2026-12-11 04:19:17,650 - INFO - Started module: total_bill_count.py
+2026-12-11 04:19:17,680 - INFO - Completed module: total_bill_count.py
+2026-12-11 04:19:17,694 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.043321
+2026-12-11 04:19:17,699 - INFO - Started module: branch_wise_bill_count.py
+2026-12-11 04:19:17,772 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-11 04:19:17,796 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.097560
+2026-12-11 04:19:17,840 - INFO - Started module: month_wise_bill_count.py
+2026-12-11 04:19:17,940 - INFO - Completed module: month_wise_bill_count.py
+2026-12-11 04:19:17,942 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.102536
+2026-12-11 04:19:17,944 - INFO - Started module: status_wise_bill_count.py
+2026-12-11 04:19:17,955 - INFO - Completed module: status_wise_bill_count.py
+2026-12-11 04:19:17,976 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.032230
+2026-12-11 04:19:17,978 - INFO - Started module: date_wise_bill_count.py
+2026-12-11 04:19:18,008 - INFO - Completed module: date_wise_bill_count.py
+2026-12-11 04:19:18,020 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.042582
+2026-12-11 04:19:18,022 - INFO - All billing analytics modules completed successfully.
+2026-12-11 04:21:09,919 - INFO - Billing Analytics execution started.
+2026-12-11 04:21:09,932 - INFO - Started module: date_wise_revenue.py
+2026-12-11 04:21:11,664 - INFO - Completed module: date_wise_revenue.py
+2026-12-11 04:21:11,706 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:01.773832
+2026-12-11 04:21:11,711 - INFO - Started module: branch_wise_revenue.py
+2026-12-11 04:21:11,781 - INFO - Completed module: branch_wise_revenue.py
+2026-12-11 04:21:11,812 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.100615
+2026-12-11 04:21:11,814 - INFO - Started module: highest_sales_return.py
+2026-12-11 04:21:11,905 - INFO - Completed module: highest_sales_return.py
+2026-12-11 04:21:12,061 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.247386
+2026-12-11 04:21:12,265 - INFO - Started module: total_bill_count.py
+2026-12-11 04:21:12,718 - INFO - Completed module: total_bill_count.py
+2026-12-11 04:21:12,740 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.475170
+2026-12-11 04:21:12,759 - INFO - Started module: branch_wise_bill_count.py
+2026-12-11 04:21:19,193 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-11 04:21:19,271 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:06.511095
+2026-12-11 04:21:19,346 - INFO - Started module: month_wise_bill_count.py
+2026-12-11 04:21:20,341 - INFO - Completed module: month_wise_bill_count.py
+2026-12-11 04:21:20,393 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:01.048052
+2026-12-11 04:21:20,432 - INFO - Started module: status_wise_bill_count.py
+2026-12-11 04:21:20,618 - INFO - Completed module: status_wise_bill_count.py
+2026-12-11 04:21:20,705 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.273426
+2026-12-11 04:21:20,750 - INFO - Started module: date_wise_bill_count.py
+2026-12-11 04:21:21,266 - INFO - Completed module: date_wise_bill_count.py
+2026-12-11 04:21:21,319 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.569040
+2026-12-11 04:21:21,338 - INFO - All billing analytics modules completed successfully.
+2026-12-11 04:21:31,153 - ERROR - Success email could not be sent.
+Traceback (most recent call last):
+  File "/app/analysis.py", line 111, in main
+    send_success_email(
+    ~~~~~~~~~~~~~~~~~~^
+        start_time=start_time,
+        ^^^^^^^^^^^^^^^^^^^^^^
+        end_time=end_time
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/py_files/common_utils.py", line 606, in send_success_email
+    send_email(
+    ~~~~~~~~~~^
+        subject="Billing Analytics - Success",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/py_files/common_utils.py", line 146, in send_email
+    with smtplib.SMTP(
+         ~~~~~~~~~~~~^
+        "smtp.gmail.com",
+        ^^^^^^^^^^^^^^^^^
+        587,
+        ^^^^
+        timeout=20
+        ^^^^^^^^^^
+    ) as server:
+    ^
+  File "/usr/local/lib/python3.13/smtplib.py", line 263, in __init__
+    (code, msg) = self.connect(host, port)
+                  ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 350, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 320, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+                                    self.source_address)
+                                    ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socket.py", line 844, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socket.py", line 983, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-12-11 04:27:41,367 - INFO - Billing Analytics execution started.
+2026-12-11 04:27:41,377 - INFO - Started module: date_wise_revenue.py
+2026-12-11 04:27:41,803 - INFO - Completed module: date_wise_revenue.py
+2026-12-11 04:27:41,806 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.429192
+2026-12-11 04:27:41,810 - INFO - Started module: branch_wise_revenue.py
+2026-12-11 04:27:41,881 - INFO - Completed module: branch_wise_revenue.py
+2026-12-11 04:27:41,889 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.078265
+2026-12-11 04:27:41,894 - INFO - Started module: highest_sales_return.py
+2026-12-11 04:27:41,953 - INFO - Completed module: highest_sales_return.py
+2026-12-11 04:27:41,963 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.069481
+2026-12-11 04:27:41,967 - INFO - Started module: total_bill_count.py
+2026-12-11 04:27:42,011 - INFO - Completed module: total_bill_count.py
+2026-12-11 04:27:42,015 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.047658
+2026-12-11 04:27:42,023 - INFO - Started module: branch_wise_bill_count.py
+2026-12-11 04:27:42,050 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-11 04:27:42,209 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.185694
+2026-12-11 04:27:42,211 - INFO - Started module: month_wise_bill_count.py
+2026-12-11 04:27:42,301 - INFO - Completed module: month_wise_bill_count.py
+2026-12-11 04:27:42,304 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.093087
+2026-12-11 04:27:42,307 - INFO - Started module: status_wise_bill_count.py
+2026-12-11 04:27:42,336 - INFO - Completed module: status_wise_bill_count.py
+2026-12-11 04:27:42,339 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.031993
+2026-12-11 04:27:42,344 - INFO - Started module: date_wise_bill_count.py
+2026-12-11 04:27:42,409 - INFO - Completed module: date_wise_bill_count.py
+2026-12-11 04:27:42,412 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.068595
+2026-12-11 04:27:42,414 - INFO - All billing analytics modules completed successfully.
+2026-12-11 04:36:34,256 - INFO - Billing Analytics execution started.
+2026-12-11 04:36:34,267 - INFO - Started module: date_wise_revenue.py
+2026-12-11 04:36:34,822 - INFO - Completed module: date_wise_revenue.py
+2026-12-11 04:36:34,833 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.566705
+2026-12-11 04:36:34,841 - INFO - Started module: branch_wise_revenue.py
+2026-12-11 04:36:34,974 - INFO - Completed module: branch_wise_revenue.py
+2026-12-11 04:36:34,979 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.137662
+2026-12-11 04:36:34,984 - INFO - Started module: highest_sales_return.py
+2026-12-11 04:36:35,075 - INFO - Completed module: highest_sales_return.py
+2026-12-11 04:36:35,143 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.159337
+2026-12-11 04:36:35,153 - INFO - Started module: total_bill_count.py
+2026-12-11 04:36:35,272 - INFO - Completed module: total_bill_count.py
+2026-12-11 04:36:35,276 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.123403
+2026-12-11 04:36:35,280 - INFO - Started module: branch_wise_bill_count.py
+2026-12-11 04:36:35,320 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-11 04:36:35,329 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.048685
+2026-12-11 04:36:35,336 - INFO - Started module: month_wise_bill_count.py
+2026-12-11 04:36:35,495 - INFO - Completed module: month_wise_bill_count.py
+2026-12-11 04:36:35,508 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.172057
+2026-12-11 04:36:35,512 - INFO - Started module: status_wise_bill_count.py
+2026-12-11 04:36:35,553 - INFO - Completed module: status_wise_bill_count.py
+2026-12-11 04:36:35,560 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.047904
+2026-12-11 04:36:35,566 - INFO - Started module: date_wise_bill_count.py
+2026-12-11 04:36:35,672 - INFO - Completed module: date_wise_bill_count.py
+2026-12-11 04:36:35,678 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.111518
+2026-12-11 04:36:35,681 - INFO - All billing analytics modules completed successfully.

@@ -28,7 +28,10 @@ from py_files.common_utils import (
 
 BASE_DIR = Path(__file__).resolve().parent
 
-LOG_FILE = BASE_DIR /"log"/"billing_execution.log"
+LOG_DIR = BASE_DIR / "log"
+LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+LOG_FILE = LOG_DIR / "billing_execution.log"
 
 
 # ==================================================

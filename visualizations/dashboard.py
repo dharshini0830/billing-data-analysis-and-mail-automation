@@ -379,7 +379,7 @@ else:
         hovermode="x unified"
     )
 
-    st.plotly_chart(fig1, use_container_width=True)
+    st.plotly_chart(fig1, use_container_width="stretch")
 
     # -------------------------------------
     # 2. MONTH-WISE REVENUE BAR CHART
@@ -411,7 +411,7 @@ else:
 
     fig2.update_xaxes(tickangle=-45)
 
-    st.plotly_chart(fig2, use_container_width=True)
+    st.plotly_chart(fig2, use_container_width="stretch")
 
     # -------------------------------------
     # 3. BRANCH-WISE REVENUE
@@ -440,7 +440,7 @@ else:
         color_continuous_scale="Teal"
     )
 
-    st.plotly_chart(fig3, use_container_width=True)
+    st.plotly_chart(fig3, use_container_width="stretch")
 
     # -------------------------------------
     # 4. SERVICE-WISE REVENUE PIE CHART
@@ -466,7 +466,7 @@ else:
         textinfo="percent"
     )
 
-    st.plotly_chart(fig4, use_container_width=True)
+    st.plotly_chart(fig4, use_container_width="stretch")
 
     # -------------------------------------
     # 5. STATUS-WISE REVENUE DONUT CHART
@@ -492,7 +492,7 @@ else:
         textinfo="percent+label"
     )
 
-    st.plotly_chart(fig5, use_container_width=True)
+    st.plotly_chart(fig5, use_container_width="stretch")
 
     # -------------------------------------
     # 6. MONTHLY REVENUE SCATTER CHART
@@ -516,7 +516,7 @@ else:
 
     fig6.update_xaxes(tickangle=-45)
 
-    st.plotly_chart(fig6, use_container_width=True)
+    st.plotly_chart(fig6, use_container_width="stretch")
 
 
 # =========================================
@@ -572,7 +572,7 @@ else:
         hovermode="x unified"
     )
 
-    st.plotly_chart(fig7, use_container_width=True)
+    st.plotly_chart(fig7, use_container_width="stretch")
 
     # -------------------------------------
     # 2. MONTH-WISE BILL COUNT BAR CHART
@@ -604,7 +604,7 @@ else:
 
     fig8.update_xaxes(tickangle=-45)
 
-    st.plotly_chart(fig8, use_container_width=True)
+    st.plotly_chart(fig8, use_container_width="stretch")
 
     # -------------------------------------
     # 3. BRANCH-WISE BILL COUNT
@@ -633,7 +633,7 @@ else:
         color_continuous_scale="Oranges"
     )
 
-    st.plotly_chart(fig9, use_container_width=True)
+    st.plotly_chart(fig9, use_container_width="stretch")
 
     # -------------------------------------
     # 4. STATUS-WISE BILL COUNT PIE CHART
@@ -658,7 +658,7 @@ else:
         textinfo="percent+label"
     )
 
-    st.plotly_chart(fig10, use_container_width=True)
+    st.plotly_chart(fig10, use_container_width="stretch")
 
     # -------------------------------------
     # 5. SERVICE-WISE BILL COUNT DONUT
@@ -702,7 +702,7 @@ else:
         textinfo="percent"
     )
 
-    st.plotly_chart(fig11, use_container_width=True)
+    st.plotly_chart(fig11, use_container_width="stretch")
 
     # -------------------------------------
     # 6. DAILY BILL COUNT HISTOGRAM
@@ -722,7 +722,7 @@ else:
         color_discrete_sequence=["#636EFA"]
     )
 
-    st.plotly_chart(fig12, use_container_width=True)
+    st.plotly_chart(fig12, use_container_width="stretch")
 
 
 # =========================================
@@ -747,7 +747,7 @@ summary_df["Total_Revenue"] = summary_df["Total_Revenue"].round(2)
 
 st.dataframe(
     summary_df,
-    use_container_width=True,
+    use_container_width="stretch",
     hide_index=True
 )
 
