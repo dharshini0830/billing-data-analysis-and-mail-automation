@@ -1,16 +1,15 @@
-
 from pathlib import Path
 import os
 import pandas as pd
+import importlib
 from tabulate import tabulate
 import json
-import smtplib
 import traceback
 import logging
 
 from datetime import datetime
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 from html import escape
 
 
@@ -121,39 +120,62 @@ def print_record_count(dataframe):
 
 def load_mail_config():
 
+    # 1. Streamlit Community Cloud secrets
+    try:
+        import streamlit as st
+
+        brevo_api_key = st.secrets.get("BREVO_API_KEY")
+        sender_email = st.secrets.get("SENDER_EMAIL")
+        receiver_email = st.secrets.get("RECEIVER_EMAIL")
+
+        if all([brevo_api_key, sender_email, receiver_email]):
+            return {
+                "sender_email": sender_email,
+                "brevo_api_key": brevo_api_key,
+                "receiver_email": receiver_email
+            }
+
+    except Exception:
+        # Continue to environment variables or local JSON configuration.
+        pass
+
+    # 2. Environment variables
     sender_email = os.getenv("SENDER_EMAIL")
-    app_password = os.getenv("APP_PASSWORD")
+    brevo_api_key = os.getenv("BREVO_API_KEY")
     receiver_email = os.getenv("RECEIVER_EMAIL")
 
-    # Render environment variables
-    if all([sender_email, app_password, receiver_email]):
-
+    if all([sender_email, brevo_api_key, receiver_email]):
         return {
             "sender_email": sender_email,
-            "app_password": app_password,
+            "brevo_api_key": brevo_api_key,
             "receiver_email": receiver_email
         }
 
-    # Local configuration fallback
+    # 3. Local configuration fallback
     if MAIL_CONFIG.exists():
 
-        with open(
-            MAIL_CONFIG,
-            "r",
-            encoding="utf-8"
-        ) as file:
+        with open(MAIL_CONFIG, "r", encoding="utf-8") as file:
+            config = json.load(file)
 
-            return json.load(file)
+        required_keys = [
+            "sender_email",
+            "brevo_api_key",
+            "receiver_email"
+        ]
+
+        if all(config.get(key) for key in required_keys):
+            return config
 
     raise FileNotFoundError(
-        "Email configuration not found. Please configure "
-        "SENDER_EMAIL, APP_PASSWORD and RECEIVER_EMAIL "
-        "environment variables or provide json/mail.json."
+        "Email configuration not found. Configure "
+        "BREVO_API_KEY, SENDER_EMAIL and RECEIVER_EMAIL "
+        "in Streamlit Secrets/environment variables, or provide "
+        "json/mail.json with brevo_api_key, sender_email and receiver_email."
     )
 
 
 # ==================================================
-# SEND EMAIL
+# SEND EMAIL USING BREVO HTTPS API
 # ==================================================
 
 def send_email(subject, html_body):
@@ -161,55 +183,88 @@ def send_email(subject, html_body):
     config = load_mail_config()
 
     sender_email = config["sender_email"]
-    app_password = config["app_password"]
+    api_key = config["brevo_api_key"]
     receiver_email = config["receiver_email"]
 
-    message = MIMEMultipart("alternative")
+    payload = {
+        "sender": {
+            "email": sender_email
+        },
+        "to": [
+            {
+                "email": receiver_email
+            }
+        ],
+        "subject": subject,
+        "htmlContent": html_body
+    }
 
-    message["Subject"] = subject
-    message["From"] = sender_email
-    message["To"] = receiver_email
+    request_data = json.dumps(payload).encode("utf-8")
 
-    message.attach(
-        MIMEText(html_body, "html")
+    request = Request(
+        "https://api.brevo.com/v3/smtp/email",
+        data=request_data,
+        headers={
+            "api-key": api_key,
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        method="POST"
     )
 
     try:
 
-        print("Connecting to Gmail SMTP...")
+        print("Connecting to Brevo API...")
 
-        with smtplib.SMTP(
-            "smtp.gmail.com",
-            587,
-            timeout=20
-        ) as server:
+        with urlopen(request, timeout=30) as response:
+            response_data = response.read().decode("utf-8")
 
-            server.ehlo()
-            server.starttls()
-            server.ehlo()
-
-            print("Logging in to Gmail...")
-
-            server.login(
-                sender_email,
-                app_password
-            )
-
-            print("Sending email...")
-
-            server.sendmail(
-                sender_email,
-                receiver_email,
-                message.as_string()
-            )
+            result = json.loads(response_data) if response_data else {}
 
         print("Email sent successfully!")
 
-        logging.info("Email sent successfully.")
+        print(
+            "Message ID:",
+            result.get("messageId", "Not available")
+        )
 
-    except (smtplib.SMTPException, OSError) as error:
+        logging.info(
+            "Email sent successfully. Message ID: %s",
+            result.get("messageId")
+        )
 
-        print(f"Email sending failed: {error}")
+    except HTTPError as error:
+
+        error_details = error.read().decode(
+            "utf-8",
+            errors="replace"
+        )
+
+        print("Brevo API error:", error_details)
+
+        logging.error(
+            "Brevo API error: %s",
+            error_details
+        )
+
+        raise RuntimeError(
+            f"Brevo API returned HTTP {error.code}: {error_details}"
+        ) from error
+
+    except URLError as error:
+
+        print(
+            "Email connection failed:",
+            error.reason
+        )
+
+        logging.exception("Email connection failed.")
+
+        raise
+
+    except Exception as error:
+
+        print("Email sending failed:", error)
 
         logging.exception("Email sending failed.")
 

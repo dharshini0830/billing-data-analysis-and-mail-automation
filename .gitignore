@@ -1,5 +1,11 @@
-mail.json
-config.json
-.env
+# Secrets
+json/mail.json
+.streamlit/secrets.toml
+
+# Python
 __pycache__/
 *.pyc
+.venv/
+
+# Environment
+.env

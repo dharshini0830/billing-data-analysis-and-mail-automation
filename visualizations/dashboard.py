@@ -1,7 +1,45 @@
 
-import streamlit as st
-import pandas as pd
-import plotly.express as px
+import sys
+import importlib
+import io
+from contextlib import redirect_stdout, redirect_stderr
+from pathlib import Path
+
+# =========================================
+# PROJECT PATH
+# =========================================
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+# =========================================
+# IMPORT LIBRARIES
+# =========================================
+
+try:
+    st = importlib.import_module("streamlit")
+except ModuleNotFoundError as exc:
+    raise ModuleNotFoundError(
+        "Install Streamlit using: pip install streamlit"
+    ) from exc
+
+try:
+    pd = importlib.import_module("pandas")
+except ModuleNotFoundError as exc:
+    raise ModuleNotFoundError(
+        "Install Pandas using: pip install pandas"
+    ) from exc
+
+try:
+    px = importlib.import_module("plotly.express")
+except ModuleNotFoundError as exc:
+    raise ModuleNotFoundError(
+        "Install Plotly using: pip install plotly"
+    ) from exc
+
+import analysis
 
 # =========================================
 # PAGE CONFIGURATION
@@ -16,13 +54,17 @@ st.set_page_config(
 st.title("🏥 Eye Hospital Billing Analytics")
 st.markdown("### Revenue and Bill Count Dashboard")
 
+
 # =========================================
 # LOAD DATA
 # =========================================
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv("billing_data.csv")
+
+    csv_path = BASE_DIR / "billing_data.csv"
+
+    df = pd.read_csv(csv_path)
 
     # Clean column names
     df.columns = df.columns.str.strip()
@@ -36,7 +78,7 @@ def load_data():
         errors="coerce"
     )
 
-    # Try automatic parsing for any remaining dates
+    # Try automatic parsing for remaining dates
     missing_dates = df["Date"].isna()
 
     df.loc[missing_dates, "Date"] = pd.to_datetime(
@@ -53,73 +95,147 @@ def load_data():
     ]
 
     for column in numeric_columns:
-        df[column] = pd.to_numeric(
-            df[column],
-            errors="coerce"
-        )
+
+        if column in df.columns:
+            df[column] = pd.to_numeric(
+                df[column],
+                errors="coerce"
+            )
 
     # Remove invalid dates
     df = df.dropna(subset=["Date"])
 
     # Clean text columns
-    for column in ["Branch", "Status", "Item_r_service", "Bill Number"]:
-        df[column] = df[column].astype("string").str.strip()
+    for column in [
+        "Branch",
+        "Status",
+        "Item_r_service",
+        "Bill Number"
+    ]:
+
+        df[column] = (
+            df[column]
+            .astype("string")
+            .str.strip()
+        )
 
     return df
 
 
-try:
-    df = load_data()
-except FileNotFoundError:
-    st.error("billing_data.csv was not found. Keep it in the same folder as dashboard.py.")
-    st.stop()
-except Exception as error:
-    st.error(f"Unable to load the dataset: {error}")
-    st.stop()
+# =========================================
+# BILLING ANALYTICS AUTOMATION
+# =========================================
 
-if df.empty:
-    st.warning("No valid records found in the CSV file.")
-    st.stop()
+st.divider()
 
-required_columns = [
-    "Date",
-    "Bill Number",
-    "Branch",
-    "Net amount",
-    "Item quantity",
-    "Total amount",
-    "Item_r_service",
-    "Status"
-]
+st.subheader("⚙️ Billing Analytics Automation")
 
-missing_columns = [
-    column for column in required_columns
-    if column not in df.columns
-]
+st.write(
+    "Click the button below to execute all billing analytics "
+    "modules and send the execution report through Brevo."
+)
 
-if missing_columns:
-    st.error(f"Missing columns in CSV: {', '.join(missing_columns)}")
-    st.stop()
+if st.button(
+    "▶ Run Billing Analysis",
+    key="run_analysis",
+    type="primary"
+):
+
+    output = io.StringIO()
+
+    st.info("Billing Analytics execution started.")
+
+    try:
+
+        with st.spinner(
+            "Running billing analytics and sending email..."
+        ):
+
+            # Capture print messages from analysis.py
+            with redirect_stdout(output), redirect_stderr(output):
+
+                analysis.main()
+
+        execution_output = output.getvalue()
+
+        st.subheader("Execution Output")
+
+        if execution_output.strip():
+            st.code(execution_output)
+        else:
+            st.info("No execution messages were generated.")
+
+        # Check whether email sending failed internally
+        if (
+            "Success email sending failed" in execution_output
+            or "Error email sending failed" in execution_output
+            or "Brevo API error" in execution_output
+            or "Email connection failed" in execution_output
+        ):
+
+            st.warning(
+                "Billing analytics finished, but email sending "
+                "may have failed. Check the execution output."
+            )
+
+        else:
+
+            st.success(
+                "Billing Analytics execution completed. "
+                "Check the output above for the email status."
+            )
+
+        # Clear cached dashboard data
+        load_data.clear()
+
+    except Exception as error:
+
+        st.subheader("Execution Output")
+
+        if output.getvalue().strip():
+            st.code(output.getvalue())
+
+        st.error(
+            f"Billing Analytics execution failed: {error}"
+        )
+
+        st.exception(error)
+
 
 # =========================================
 # COMMON HELPER FUNCTIONS
 # =========================================
 
-def apply_filters(data, date_range, branches, statuses, services):
+def apply_filters(
+    data,
+    date_range,
+    branches,
+    statuses,
+    services
+):
+
     filtered = data.copy()
 
-    if isinstance(date_range, (tuple, list)) and len(date_range) == 2:
+    if (
+        isinstance(date_range, (tuple, list))
+        and len(date_range) == 2
+    ):
+
         start_date, end_date = date_range
 
         if start_date and end_date:
+
             filtered = filtered[
-                (filtered["Date"].dt.date >= start_date) &
+                (filtered["Date"].dt.date >= start_date)
+                &
                 (filtered["Date"].dt.date <= end_date)
             ]
 
     filtered = filtered[
-        filtered["Branch"].isin(branches) &
-        filtered["Status"].isin(statuses) &
+        filtered["Branch"].isin(branches)
+        &
+        filtered["Status"].isin(statuses)
+        &
         filtered["Item_r_service"].isin(services)
     ]
 
@@ -127,7 +243,9 @@ def apply_filters(data, date_range, branches, statuses, services):
 
 
 def create_bill_level_data(data):
+
     if data.empty:
+
         return pd.DataFrame(
             columns=[
                 "Bill Number",
@@ -150,13 +268,20 @@ def create_bill_level_data(data):
 
 
 def show_empty_message(data):
+
     if data.empty:
-        st.info("No records available for the selected filters.")
+
+        st.info(
+            "No records available for the selected filters."
+        )
+
         return True
+
     return False
 
 
 def combine_top_services(data, value_column):
+
     result = (
         data.groupby("Item_r_service", as_index=False)[value_column]
         .sum()
@@ -164,9 +289,12 @@ def combine_top_services(data, value_column):
     )
 
     if len(result) > 8:
+
         top = result.head(8).copy()
 
-        other_value = result.iloc[8:][value_column].sum()
+        other_value = (
+            result.iloc[8:][value_column].sum()
+        )
 
         other_row = pd.DataFrame({
             "Item_r_service": ["Other Services"],
@@ -182,10 +310,13 @@ def combine_top_services(data, value_column):
 
 
 def add_kpi_metrics(data, title):
+
     bill_data = create_bill_level_data(data)
 
     total_revenue = data["Net amount"].sum()
+
     total_bills = data["Bill Number"].nunique()
+
     total_quantity = data["Item quantity"].sum()
 
     average_bill_value = (
@@ -219,6 +350,21 @@ def add_kpi_metrics(data, title):
 
 
 # =========================================
+# LOAD DASHBOARD DATA
+# =========================================
+
+df = load_data()
+
+if df.empty:
+
+    st.warning(
+        "No valid billing records found in billing_data.csv."
+    )
+
+    st.stop()
+
+
+# =========================================
 # FILTER OPTIONS
 # =========================================
 
@@ -235,6 +381,7 @@ all_services = sorted(
 )
 
 min_date = df["Date"].min().date()
+
 max_date = df["Date"].max().date()
 
 
@@ -244,7 +391,10 @@ max_date = df["Date"].max().date()
 
 st.sidebar.title("Dashboard Filters")
 
-with st.sidebar.expander("💰 Revenue Filters", expanded=True):
+with st.sidebar.expander(
+    "💰 Revenue Filters",
+    expanded=True
+):
 
     revenue_dates = st.date_input(
         "Revenue Date Range",
@@ -289,7 +439,10 @@ revenue_df = apply_filters(
 # BILL COUNT FILTER PANEL
 # =========================================
 
-with st.sidebar.expander("🧾 Bill Count Filters", expanded=True):
+with st.sidebar.expander(
+    "🧾 Bill Count Filters",
+    expanded=True
+):
 
     bill_dates = st.date_input(
         "Bill Count Date Range",
@@ -337,7 +490,12 @@ bill_count_df = apply_filters(
 st.header("💰 Revenue Analysis")
 
 if show_empty_message(revenue_df):
-    st.info("Adjust the Revenue Filters in the sidebar to display charts.")
+
+    st.info(
+        "Adjust the Revenue Filters in the sidebar "
+        "to display charts."
+    )
+
 else:
 
     add_kpi_metrics(
@@ -379,7 +537,10 @@ else:
         hovermode="x unified"
     )
 
-    st.plotly_chart(fig1, use_container_width="stretch")
+    st.plotly_chart(
+        fig1,
+        use_container_width=True
+    )
 
     # -------------------------------------
     # 2. MONTH-WISE REVENUE BAR CHART
@@ -411,7 +572,10 @@ else:
 
     fig2.update_xaxes(tickangle=-45)
 
-    st.plotly_chart(fig2, use_container_width="stretch")
+    st.plotly_chart(
+        fig2,
+        use_container_width=True
+    )
 
     # -------------------------------------
     # 3. BRANCH-WISE REVENUE
@@ -440,7 +604,10 @@ else:
         color_continuous_scale="Teal"
     )
 
-    st.plotly_chart(fig3, use_container_width="stretch")
+    st.plotly_chart(
+        fig3,
+        use_container_width=True
+    )
 
     # -------------------------------------
     # 4. SERVICE-WISE REVENUE PIE CHART
@@ -466,7 +633,10 @@ else:
         textinfo="percent"
     )
 
-    st.plotly_chart(fig4, use_container_width="stretch")
+    st.plotly_chart(
+        fig4,
+        use_container_width=True
+    )
 
     # -------------------------------------
     # 5. STATUS-WISE REVENUE DONUT CHART
@@ -492,7 +662,10 @@ else:
         textinfo="percent+label"
     )
 
-    st.plotly_chart(fig5, use_container_width="stretch")
+    st.plotly_chart(
+        fig5,
+        use_container_width=True
+    )
 
     # -------------------------------------
     # 6. MONTHLY REVENUE SCATTER CHART
@@ -516,7 +689,10 @@ else:
 
     fig6.update_xaxes(tickangle=-45)
 
-    st.plotly_chart(fig6, use_container_width="stretch")
+    st.plotly_chart(
+        fig6,
+        use_container_width=True
+    )
 
 
 # =========================================
@@ -528,10 +704,17 @@ st.divider()
 st.header("🧾 Bill Count Analysis")
 
 if show_empty_message(bill_count_df):
-    st.info("Adjust the Bill Count Filters in the sidebar to display charts.")
+
+    st.info(
+        "Adjust the Bill Count Filters in the sidebar "
+        "to display charts."
+    )
+
 else:
 
-    bill_level_df = create_bill_level_data(bill_count_df)
+    bill_level_df = create_bill_level_data(
+        bill_count_df
+    )
 
     add_kpi_metrics(
         bill_count_df,
@@ -546,7 +729,9 @@ else:
 
     daily_bills = (
         bill_level_df.groupby("Date", as_index=False)
-        .agg(total_bills=("Bill Number", "nunique"))
+        .agg(
+            total_bills=("Bill Number", "nunique")
+        )
         .sort_values("Date")
     )
 
@@ -572,7 +757,10 @@ else:
         hovermode="x unified"
     )
 
-    st.plotly_chart(fig7, use_container_width="stretch")
+    st.plotly_chart(
+        fig7,
+        use_container_width=True
+    )
 
     # -------------------------------------
     # 2. MONTH-WISE BILL COUNT BAR CHART
@@ -585,7 +773,9 @@ else:
             Month=bill_level_df["Date"].dt.to_period("M").astype(str)
         )
         .groupby("Month", as_index=False)
-        .agg(total_bills=("Bill Number", "nunique"))
+        .agg(
+            total_bills=("Bill Number", "nunique")
+        )
     )
 
     fig8 = px.bar(
@@ -604,7 +794,10 @@ else:
 
     fig8.update_xaxes(tickangle=-45)
 
-    st.plotly_chart(fig8, use_container_width="stretch")
+    st.plotly_chart(
+        fig8,
+        use_container_width=True
+    )
 
     # -------------------------------------
     # 3. BRANCH-WISE BILL COUNT
@@ -614,7 +807,9 @@ else:
 
     branch_bills = (
         bill_level_df.groupby("Branch", as_index=False)
-        .agg(total_bills=("Bill Number", "nunique"))
+        .agg(
+            total_bills=("Bill Number", "nunique")
+        )
         .sort_values("total_bills", ascending=True)
     )
 
@@ -633,7 +828,10 @@ else:
         color_continuous_scale="Oranges"
     )
 
-    st.plotly_chart(fig9, use_container_width="stretch")
+    st.plotly_chart(
+        fig9,
+        use_container_width=True
+    )
 
     # -------------------------------------
     # 4. STATUS-WISE BILL COUNT PIE CHART
@@ -643,7 +841,9 @@ else:
 
     status_bills = (
         bill_level_df.groupby("Status", as_index=False)
-        .agg(total_bills=("Bill Number", "nunique"))
+        .agg(
+            total_bills=("Bill Number", "nunique")
+        )
     )
 
     fig10 = px.pie(
@@ -658,7 +858,10 @@ else:
         textinfo="percent+label"
     )
 
-    st.plotly_chart(fig10, use_container_width="stretch")
+    st.plotly_chart(
+        fig10,
+        use_container_width=True
+    )
 
     # -------------------------------------
     # 5. SERVICE-WISE BILL COUNT DONUT
@@ -671,13 +874,19 @@ else:
         .agg(
             total_bills=("Bill Number", "nunique")
         )
-        .sort_values("total_bills", ascending=False)
+        .sort_values(
+            "total_bills",
+            ascending=False
+        )
     )
 
     if len(service_bills) > 8:
+
         top_services = service_bills.head(8).copy()
 
-        other_bills = service_bills.iloc[8:]["total_bills"].sum()
+        other_bills = (
+            service_bills.iloc[8:]["total_bills"].sum()
+        )
 
         other_row = pd.DataFrame({
             "Item_r_service": ["Other Services"],
@@ -702,7 +911,10 @@ else:
         textinfo="percent"
     )
 
-    st.plotly_chart(fig11, use_container_width="stretch")
+    st.plotly_chart(
+        fig11,
+        use_container_width=True
+    )
 
     # -------------------------------------
     # 6. DAILY BILL COUNT HISTOGRAM
@@ -722,7 +934,10 @@ else:
         color_discrete_sequence=["#636EFA"]
     )
 
-    st.plotly_chart(fig12, use_container_width="stretch")
+    st.plotly_chart(
+        fig12,
+        use_container_width=True
+    )
 
 
 # =========================================
@@ -740,16 +955,22 @@ summary_df = (
         Total_Quantity=("Item quantity", "sum"),
         Total_Bills=("Bill Number", "nunique")
     )
-    .sort_values("Total_Revenue", ascending=False)
+    .sort_values(
+        "Total_Revenue",
+        ascending=False
+    )
 )
 
-summary_df["Total_Revenue"] = summary_df["Total_Revenue"].round(2)
+summary_df["Total_Revenue"] = (
+    summary_df["Total_Revenue"].round(2)
+)
 
 st.dataframe(
     summary_df,
-    use_container_width="stretch",
+    use_container_width=True,
     hide_index=True
 )
+
 
 # =========================================
 # FOOTER

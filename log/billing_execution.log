@@ -368,3 +368,694 @@ socket.gaierror: [Errno -3] Temporary failure in name resolution
 2026-12-11 04:36:35,672 - INFO - Completed module: date_wise_bill_count.py
 2026-12-11 04:36:35,678 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.111518
 2026-12-11 04:36:35,681 - INFO - All billing analytics modules completed successfully.
+2026-12-11 15:58:40,009 - INFO - Billing Analytics execution started.
+2026-12-11 15:58:40,012 - INFO - Started module: date_wise_revenue.py
+2026-12-11 15:58:40,260 - INFO - Completed module: date_wise_revenue.py
+2026-12-11 15:58:40,267 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.249526
+2026-12-11 15:58:40,269 - INFO - Started module: branch_wise_revenue.py
+2026-12-11 15:58:40,311 - INFO - Completed module: branch_wise_revenue.py
+2026-12-11 15:58:40,311 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.041888
+2026-12-11 15:58:40,312 - INFO - Started module: highest_sales_return.py
+2026-12-11 15:58:40,358 - INFO - Completed module: highest_sales_return.py
+2026-12-11 15:58:40,358 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.046788
+2026-12-11 15:58:40,359 - INFO - Started module: total_bill_count.py
+2026-12-11 15:58:40,384 - INFO - Completed module: total_bill_count.py
+2026-12-11 15:58:40,384 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.025654
+2026-12-11 15:58:40,385 - INFO - Started module: branch_wise_bill_count.py
+2026-12-11 15:58:40,412 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-11 15:58:40,413 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.027905
+2026-12-11 15:58:40,413 - INFO - Started module: month_wise_bill_count.py
+2026-12-11 15:58:40,552 - INFO - Completed module: month_wise_bill_count.py
+2026-12-11 15:58:40,553 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.139638
+2026-12-11 15:58:40,555 - INFO - Started module: status_wise_bill_count.py
+2026-12-11 15:58:40,583 - INFO - Completed module: status_wise_bill_count.py
+2026-12-11 15:58:40,583 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.028147
+2026-12-11 15:58:40,584 - INFO - Started module: date_wise_bill_count.py
+2026-12-11 15:58:40,736 - INFO - Completed module: date_wise_bill_count.py
+2026-12-11 15:58:40,736 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.152486
+2026-12-11 15:58:40,737 - INFO - All billing analytics modules completed successfully.
+2026-12-11 15:58:49,061 - INFO - Email sent successfully.
+2026-12-11 21:57:58,408 - INFO - Billing Analytics execution started.
+2026-12-11 21:57:58,414 - INFO - Started module: date_wise_revenue.py
+2026-12-11 21:57:58,533 - INFO - Completed module: date_wise_revenue.py
+2026-12-11 21:57:58,534 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.119184
+2026-12-11 21:57:58,535 - INFO - Started module: branch_wise_revenue.py
+2026-12-11 21:57:58,582 - INFO - Completed module: branch_wise_revenue.py
+2026-12-11 21:57:58,583 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.048626
+2026-12-11 21:57:58,584 - INFO - Started module: highest_sales_return.py
+2026-12-11 21:57:58,617 - INFO - Completed module: highest_sales_return.py
+2026-12-11 21:57:58,618 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.034101
+2026-12-11 21:57:58,620 - INFO - Started module: total_bill_count.py
+2026-12-11 21:57:58,650 - INFO - Completed module: total_bill_count.py
+2026-12-11 21:57:58,651 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.030355
+2026-12-11 21:57:58,652 - INFO - Started module: branch_wise_bill_count.py
+2026-12-11 21:57:58,678 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-11 21:57:58,679 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.027042
+2026-12-11 21:57:58,680 - INFO - Started module: month_wise_bill_count.py
+2026-12-11 21:57:58,729 - INFO - Completed module: month_wise_bill_count.py
+2026-12-11 21:57:58,730 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.049856
+2026-12-11 21:57:58,731 - INFO - Started module: status_wise_bill_count.py
+2026-12-11 21:57:58,758 - INFO - Completed module: status_wise_bill_count.py
+2026-12-11 21:57:58,759 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.027901
+2026-12-11 21:57:58,760 - INFO - Started module: date_wise_bill_count.py
+2026-12-11 21:57:58,811 - INFO - Completed module: date_wise_bill_count.py
+2026-12-11 21:57:58,812 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.051255
+2026-12-11 21:57:58,812 - INFO - All billing analytics modules completed successfully.
+2026-12-11 21:57:58,839 - ERROR - Success email could not be sent.
+Traceback (most recent call last):
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\analysis.py", line 111, in main
+    send_success_email(
+    ~~~~~~~~~~~~~~~~~~^
+        start_time=start_time,
+        ^^^^^^^^^^^^^^^^^^^^^^
+        end_time=end_time
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 658, in send_success_email
+    send_email(
+    ~~~~~~~~~~^
+        subject="Billing Analytics - Success",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 182, in send_email
+    config = load_mail_config()
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 168, in load_mail_config
+    raise FileNotFoundError(
+    ...<4 lines>...
+    )
+FileNotFoundError: Email configuration not found. Configure BREVO_API_KEY, SENDER_EMAIL and RECEIVER_EMAIL in Streamlit Secrets/environment variables, or provide json/mail.json with brevo_api_key, sender_email and receiver_email.
+2026-12-11 21:58:13,611 - INFO - Billing Analytics execution started.
+2026-12-11 21:58:13,612 - INFO - Started module: date_wise_revenue.py
+2026-12-11 21:58:13,709 - INFO - Completed module: date_wise_revenue.py
+2026-12-11 21:58:13,710 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.097769
+2026-12-11 21:58:13,711 - INFO - Started module: branch_wise_revenue.py
+2026-12-11 21:58:13,809 - INFO - Completed module: branch_wise_revenue.py
+2026-12-11 21:58:13,809 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.098408
+2026-12-11 21:58:13,838 - INFO - Started module: highest_sales_return.py
+2026-12-11 21:58:14,072 - INFO - Completed module: highest_sales_return.py
+2026-12-11 21:58:14,073 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.234444
+2026-12-11 21:58:14,092 - INFO - Started module: total_bill_count.py
+2026-12-11 21:58:14,243 - INFO - Completed module: total_bill_count.py
+2026-12-11 21:58:14,243 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.151895
+2026-12-11 21:58:14,245 - INFO - Started module: branch_wise_bill_count.py
+2026-12-11 21:58:14,310 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-11 21:58:14,311 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.065891
+2026-12-11 21:58:14,312 - INFO - Started module: month_wise_bill_count.py
+2026-12-11 21:58:14,359 - INFO - Completed module: month_wise_bill_count.py
+2026-12-11 21:58:14,359 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.047158
+2026-12-11 21:58:14,360 - INFO - Started module: status_wise_bill_count.py
+2026-12-11 21:58:14,389 - INFO - Completed module: status_wise_bill_count.py
+2026-12-11 21:58:14,390 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.030198
+2026-12-11 21:58:14,390 - INFO - Started module: date_wise_bill_count.py
+2026-12-11 21:58:14,453 - INFO - Completed module: date_wise_bill_count.py
+2026-12-11 21:58:14,454 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.064019
+2026-12-11 21:58:14,455 - INFO - All billing analytics modules completed successfully.
+2026-12-11 21:58:14,460 - ERROR - Success email could not be sent.
+Traceback (most recent call last):
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\analysis.py", line 111, in main
+    send_success_email(
+    ~~~~~~~~~~~~~~~~~~^
+        start_time=start_time,
+        ^^^^^^^^^^^^^^^^^^^^^^
+        end_time=end_time
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 658, in send_success_email
+    send_email(
+    ~~~~~~~~~~^
+        subject="Billing Analytics - Success",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 182, in send_email
+    config = load_mail_config()
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 168, in load_mail_config
+    raise FileNotFoundError(
+    ...<4 lines>...
+    )
+FileNotFoundError: Email configuration not found. Configure BREVO_API_KEY, SENDER_EMAIL and RECEIVER_EMAIL in Streamlit Secrets/environment variables, or provide json/mail.json with brevo_api_key, sender_email and receiver_email.
+2026-12-12 20:12:04,578 - INFO - Billing Analytics execution started.
+2026-12-12 20:12:04,581 - INFO - Started module: date_wise_revenue.py
+2026-12-12 20:12:04,694 - INFO - Completed module: date_wise_revenue.py
+2026-12-12 20:12:04,696 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.114263
+2026-12-12 20:12:04,697 - INFO - Started module: branch_wise_revenue.py
+2026-12-12 20:12:04,739 - INFO - Completed module: branch_wise_revenue.py
+2026-12-12 20:12:04,741 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.043683
+2026-12-12 20:12:04,741 - INFO - Started module: highest_sales_return.py
+2026-12-12 20:12:04,795 - INFO - Completed module: highest_sales_return.py
+2026-12-12 20:12:04,796 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.054552
+2026-12-12 20:12:04,797 - INFO - Started module: total_bill_count.py
+2026-12-12 20:12:04,836 - INFO - Completed module: total_bill_count.py
+2026-12-12 20:12:04,837 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.039767
+2026-12-12 20:12:04,839 - INFO - Started module: branch_wise_bill_count.py
+2026-12-12 20:12:04,887 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-12 20:12:04,889 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.050243
+2026-12-12 20:12:04,890 - INFO - Started module: month_wise_bill_count.py
+2026-12-12 20:12:04,943 - INFO - Completed module: month_wise_bill_count.py
+2026-12-12 20:12:04,944 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.054292
+2026-12-12 20:12:04,946 - INFO - Started module: status_wise_bill_count.py
+2026-12-12 20:12:04,980 - INFO - Completed module: status_wise_bill_count.py
+2026-12-12 20:12:04,981 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.035023
+2026-12-12 20:12:04,982 - INFO - Started module: date_wise_bill_count.py
+2026-12-12 20:12:05,042 - INFO - Completed module: date_wise_bill_count.py
+2026-12-12 20:12:05,043 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.061171
+2026-12-12 20:12:05,044 - INFO - All billing analytics modules completed successfully.
+2026-12-12 20:12:05,063 - ERROR - Success email could not be sent.
+Traceback (most recent call last):
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\analysis.py", line 111, in main
+    send_success_email(
+    ~~~~~~~~~~~~~~~~~~^
+        start_time=start_time,
+        ^^^^^^^^^^^^^^^^^^^^^^
+        end_time=end_time
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 658, in send_success_email
+    send_email(
+    ~~~~~~~~~~^
+        subject="Billing Analytics - Success",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 182, in send_email
+    config = load_mail_config()
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 168, in load_mail_config
+    raise FileNotFoundError(
+    ...<4 lines>...
+    )
+FileNotFoundError: Email configuration not found. Configure BREVO_API_KEY, SENDER_EMAIL and RECEIVER_EMAIL in Streamlit Secrets/environment variables, or provide json/mail.json with brevo_api_key, sender_email and receiver_email.
+2026-12-12 20:12:11,478 - INFO - Billing Analytics execution started.
+2026-12-12 20:12:11,479 - INFO - Started module: date_wise_revenue.py
+2026-12-12 20:12:11,549 - INFO - Completed module: date_wise_revenue.py
+2026-12-12 20:12:11,549 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.070121
+2026-12-12 20:12:11,549 - INFO - Started module: branch_wise_revenue.py
+2026-12-12 20:12:11,613 - INFO - Completed module: branch_wise_revenue.py
+2026-12-12 20:12:11,613 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.063896
+2026-12-12 20:12:11,613 - INFO - Started module: highest_sales_return.py
+2026-12-12 20:12:11,682 - INFO - Completed module: highest_sales_return.py
+2026-12-12 20:12:11,683 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.069496
+2026-12-12 20:12:11,683 - INFO - Started module: total_bill_count.py
+2026-12-12 20:12:11,712 - INFO - Completed module: total_bill_count.py
+2026-12-12 20:12:11,712 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.028978
+2026-12-12 20:12:11,712 - INFO - Started module: branch_wise_bill_count.py
+2026-12-12 20:12:11,739 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-12 20:12:11,739 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.026729
+2026-12-12 20:12:11,739 - INFO - Started module: month_wise_bill_count.py
+2026-12-12 20:12:11,779 - INFO - Completed module: month_wise_bill_count.py
+2026-12-12 20:12:11,779 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.040045
+2026-12-12 20:12:11,779 - INFO - Started module: status_wise_bill_count.py
+2026-12-12 20:12:11,800 - INFO - Completed module: status_wise_bill_count.py
+2026-12-12 20:12:11,801 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.021573
+2026-12-12 20:12:11,801 - INFO - Started module: date_wise_bill_count.py
+2026-12-12 20:12:11,854 - INFO - Completed module: date_wise_bill_count.py
+2026-12-12 20:12:11,855 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.053384
+2026-12-12 20:12:11,855 - INFO - All billing analytics modules completed successfully.
+2026-12-12 20:12:11,857 - ERROR - Success email could not be sent.
+Traceback (most recent call last):
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\analysis.py", line 111, in main
+    send_success_email(
+    ~~~~~~~~~~~~~~~~~~^
+        start_time=start_time,
+        ^^^^^^^^^^^^^^^^^^^^^^
+        end_time=end_time
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 658, in send_success_email
+    send_email(
+    ~~~~~~~~~~^
+        subject="Billing Analytics - Success",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 182, in send_email
+    config = load_mail_config()
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 168, in load_mail_config
+    raise FileNotFoundError(
+    ...<4 lines>...
+    )
+FileNotFoundError: Email configuration not found. Configure BREVO_API_KEY, SENDER_EMAIL and RECEIVER_EMAIL in Streamlit Secrets/environment variables, or provide json/mail.json with brevo_api_key, sender_email and receiver_email.
+2026-12-12 20:12:57,711 - INFO - Billing Analytics execution started.
+2026-12-12 20:12:57,718 - INFO - Started module: date_wise_revenue.py
+2026-12-12 20:12:57,968 - INFO - Completed module: date_wise_revenue.py
+2026-12-12 20:12:57,969 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.250828
+2026-12-12 20:12:57,969 - INFO - Started module: branch_wise_revenue.py
+2026-12-12 20:12:58,010 - INFO - Completed module: branch_wise_revenue.py
+2026-12-12 20:12:58,011 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.041821
+2026-12-12 20:12:58,011 - INFO - Started module: highest_sales_return.py
+2026-12-12 20:12:58,039 - INFO - Completed module: highest_sales_return.py
+2026-12-12 20:12:58,040 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.028719
+2026-12-12 20:12:58,040 - INFO - Started module: total_bill_count.py
+2026-12-12 20:12:58,063 - INFO - Completed module: total_bill_count.py
+2026-12-12 20:12:58,063 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.023263
+2026-12-12 20:12:58,063 - INFO - Started module: branch_wise_bill_count.py
+2026-12-12 20:12:58,086 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-12 20:12:58,087 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.023603
+2026-12-12 20:12:58,087 - INFO - Started module: month_wise_bill_count.py
+2026-12-12 20:12:58,126 - INFO - Completed module: month_wise_bill_count.py
+2026-12-12 20:12:58,127 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.039686
+2026-12-12 20:12:58,127 - INFO - Started module: status_wise_bill_count.py
+2026-12-12 20:12:58,149 - INFO - Completed module: status_wise_bill_count.py
+2026-12-12 20:12:58,149 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.022533
+2026-12-12 20:12:58,149 - INFO - Started module: date_wise_bill_count.py
+2026-12-12 20:12:58,204 - INFO - Completed module: date_wise_bill_count.py
+2026-12-12 20:12:58,204 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.054812
+2026-12-12 20:12:58,204 - INFO - All billing analytics modules completed successfully.
+2026-12-12 20:12:58,216 - ERROR - Success email could not be sent.
+Traceback (most recent call last):
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\analysis.py", line 111, in main
+    send_success_email(
+    ~~~~~~~~~~~~~~~~~~^
+        start_time=start_time,
+        ^^^^^^^^^^^^^^^^^^^^^^
+        end_time=end_time
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 658, in send_success_email
+    send_email(
+    ~~~~~~~~~~^
+        subject="Billing Analytics - Success",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 182, in send_email
+    config = load_mail_config()
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 168, in load_mail_config
+    raise FileNotFoundError(
+    ...<4 lines>...
+    )
+FileNotFoundError: Email configuration not found. Configure BREVO_API_KEY, SENDER_EMAIL and RECEIVER_EMAIL in Streamlit Secrets/environment variables, or provide json/mail.json with brevo_api_key, sender_email and receiver_email.
+2026-12-12 20:13:04,571 - INFO - Billing Analytics execution started.
+2026-12-12 20:13:04,572 - INFO - Started module: date_wise_revenue.py
+2026-12-12 20:13:04,634 - INFO - Completed module: date_wise_revenue.py
+2026-12-12 20:13:04,634 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.061788
+2026-12-12 20:13:04,634 - INFO - Started module: branch_wise_revenue.py
+2026-12-12 20:13:04,665 - INFO - Completed module: branch_wise_revenue.py
+2026-12-12 20:13:04,666 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.031342
+2026-12-12 20:13:04,666 - INFO - Started module: highest_sales_return.py
+2026-12-12 20:13:04,703 - INFO - Completed module: highest_sales_return.py
+2026-12-12 20:13:04,703 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.037492
+2026-12-12 20:13:04,703 - INFO - Started module: total_bill_count.py
+2026-12-12 20:13:04,728 - INFO - Completed module: total_bill_count.py
+2026-12-12 20:13:04,728 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.024805
+2026-12-12 20:13:04,729 - INFO - Started module: branch_wise_bill_count.py
+2026-12-12 20:13:04,754 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-12 20:13:04,754 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.025340
+2026-12-12 20:13:04,754 - INFO - Started module: month_wise_bill_count.py
+2026-12-12 20:13:04,795 - INFO - Completed module: month_wise_bill_count.py
+2026-12-12 20:13:04,795 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.041096
+2026-12-12 20:13:04,795 - INFO - Started module: status_wise_bill_count.py
+2026-12-12 20:13:04,822 - INFO - Completed module: status_wise_bill_count.py
+2026-12-12 20:13:04,822 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.026974
+2026-12-12 20:13:04,822 - INFO - Started module: date_wise_bill_count.py
+2026-12-12 20:13:04,869 - INFO - Completed module: date_wise_bill_count.py
+2026-12-12 20:13:04,869 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.046769
+2026-12-12 20:13:04,869 - INFO - All billing analytics modules completed successfully.
+2026-12-12 20:13:04,871 - ERROR - Success email could not be sent.
+Traceback (most recent call last):
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\analysis.py", line 111, in main
+    send_success_email(
+    ~~~~~~~~~~~~~~~~~~^
+        start_time=start_time,
+        ^^^^^^^^^^^^^^^^^^^^^^
+        end_time=end_time
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 658, in send_success_email
+    send_email(
+    ~~~~~~~~~~^
+        subject="Billing Analytics - Success",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 182, in send_email
+    config = load_mail_config()
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 168, in load_mail_config
+    raise FileNotFoundError(
+    ...<4 lines>...
+    )
+FileNotFoundError: Email configuration not found. Configure BREVO_API_KEY, SENDER_EMAIL and RECEIVER_EMAIL in Streamlit Secrets/environment variables, or provide json/mail.json with brevo_api_key, sender_email and receiver_email.
+2026-12-12 20:13:10,688 - INFO - Billing Analytics execution started.
+2026-12-12 20:13:10,688 - INFO - Started module: date_wise_revenue.py
+2026-12-12 20:13:10,921 - INFO - Completed module: date_wise_revenue.py
+2026-12-12 20:13:10,921 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.233116
+2026-12-12 20:13:10,922 - INFO - Started module: branch_wise_revenue.py
+2026-12-12 20:13:10,956 - INFO - Completed module: branch_wise_revenue.py
+2026-12-12 20:13:11,017 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.095644
+2026-12-12 20:13:11,018 - INFO - Started module: highest_sales_return.py
+2026-12-12 20:13:11,054 - INFO - Completed module: highest_sales_return.py
+2026-12-12 20:13:11,055 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.037080
+2026-12-12 20:13:11,055 - INFO - Started module: total_bill_count.py
+2026-12-12 20:13:11,087 - INFO - Completed module: total_bill_count.py
+2026-12-12 20:13:11,088 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.032952
+2026-12-12 20:13:11,088 - INFO - Started module: branch_wise_bill_count.py
+2026-12-12 20:13:11,120 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-12 20:13:11,120 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.032002
+2026-12-12 20:13:11,120 - INFO - Started module: month_wise_bill_count.py
+2026-12-12 20:13:11,150 - INFO - Completed module: month_wise_bill_count.py
+2026-12-12 20:13:11,150 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.030021
+2026-12-12 20:13:11,150 - INFO - Started module: status_wise_bill_count.py
+2026-12-12 20:13:11,167 - INFO - Completed module: status_wise_bill_count.py
+2026-12-12 20:13:11,168 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.017283
+2026-12-12 20:13:11,168 - INFO - Started module: date_wise_bill_count.py
+2026-12-12 20:13:11,207 - INFO - Completed module: date_wise_bill_count.py
+2026-12-12 20:13:11,208 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.040063
+2026-12-12 20:13:11,208 - INFO - All billing analytics modules completed successfully.
+2026-12-12 20:13:11,210 - ERROR - Success email could not be sent.
+Traceback (most recent call last):
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\analysis.py", line 111, in main
+    send_success_email(
+    ~~~~~~~~~~~~~~~~~~^
+        start_time=start_time,
+        ^^^^^^^^^^^^^^^^^^^^^^
+        end_time=end_time
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 658, in send_success_email
+    send_email(
+    ~~~~~~~~~~^
+        subject="Billing Analytics - Success",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 182, in send_email
+    config = load_mail_config()
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 168, in load_mail_config
+    raise FileNotFoundError(
+    ...<4 lines>...
+    )
+FileNotFoundError: Email configuration not found. Configure BREVO_API_KEY, SENDER_EMAIL and RECEIVER_EMAIL in Streamlit Secrets/environment variables, or provide json/mail.json with brevo_api_key, sender_email and receiver_email.
+2026-12-12 20:13:15,670 - INFO - Billing Analytics execution started.
+2026-12-12 20:13:15,671 - INFO - Started module: date_wise_revenue.py
+2026-12-12 20:13:15,734 - INFO - Completed module: date_wise_revenue.py
+2026-12-12 20:13:15,734 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.063812
+2026-12-12 20:13:15,735 - INFO - Started module: branch_wise_revenue.py
+2026-12-12 20:13:15,782 - INFO - Completed module: branch_wise_revenue.py
+2026-12-12 20:13:15,782 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.047596
+2026-12-12 20:13:15,782 - INFO - Started module: highest_sales_return.py
+2026-12-12 20:13:15,827 - INFO - Completed module: highest_sales_return.py
+2026-12-12 20:13:15,827 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.044880
+2026-12-12 20:13:15,828 - INFO - Started module: total_bill_count.py
+2026-12-12 20:13:15,849 - INFO - Completed module: total_bill_count.py
+2026-12-12 20:13:15,849 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.021380
+2026-12-12 20:13:15,849 - INFO - Started module: branch_wise_bill_count.py
+2026-12-12 20:13:15,875 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-12 20:13:15,876 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.026595
+2026-12-12 20:13:15,876 - INFO - Started module: month_wise_bill_count.py
+2026-12-12 20:13:15,908 - INFO - Completed module: month_wise_bill_count.py
+2026-12-12 20:13:15,909 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.032961
+2026-12-12 20:13:15,909 - INFO - Started module: status_wise_bill_count.py
+2026-12-12 20:13:15,933 - INFO - Completed module: status_wise_bill_count.py
+2026-12-12 20:13:15,933 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.023867
+2026-12-12 20:13:15,933 - INFO - Started module: date_wise_bill_count.py
+2026-12-12 20:13:15,982 - INFO - Completed module: date_wise_bill_count.py
+2026-12-12 20:13:15,983 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.049443
+2026-12-12 20:13:15,983 - INFO - All billing analytics modules completed successfully.
+2026-12-12 20:13:15,984 - ERROR - Success email could not be sent.
+Traceback (most recent call last):
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\analysis.py", line 111, in main
+    send_success_email(
+    ~~~~~~~~~~~~~~~~~~^
+        start_time=start_time,
+        ^^^^^^^^^^^^^^^^^^^^^^
+        end_time=end_time
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 658, in send_success_email
+    send_email(
+    ~~~~~~~~~~^
+        subject="Billing Analytics - Success",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 182, in send_email
+    config = load_mail_config()
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 168, in load_mail_config
+    raise FileNotFoundError(
+    ...<4 lines>...
+    )
+FileNotFoundError: Email configuration not found. Configure BREVO_API_KEY, SENDER_EMAIL and RECEIVER_EMAIL in Streamlit Secrets/environment variables, or provide json/mail.json with brevo_api_key, sender_email and receiver_email.
+2026-12-12 20:13:21,222 - INFO - Billing Analytics execution started.
+2026-12-12 20:13:21,222 - INFO - Started module: date_wise_revenue.py
+2026-12-12 20:13:21,273 - INFO - Completed module: date_wise_revenue.py
+2026-12-12 20:13:21,273 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.051062
+2026-12-12 20:13:21,273 - INFO - Started module: branch_wise_revenue.py
+2026-12-12 20:13:21,307 - INFO - Completed module: branch_wise_revenue.py
+2026-12-12 20:13:21,307 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.034254
+2026-12-12 20:13:21,308 - INFO - Started module: highest_sales_return.py
+2026-12-12 20:13:21,364 - INFO - Completed module: highest_sales_return.py
+2026-12-12 20:13:21,364 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.056198
+2026-12-12 20:13:21,364 - INFO - Started module: total_bill_count.py
+2026-12-12 20:13:21,382 - INFO - Completed module: total_bill_count.py
+2026-12-12 20:13:21,382 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.018537
+2026-12-12 20:13:21,383 - INFO - Started module: branch_wise_bill_count.py
+2026-12-12 20:13:21,410 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-12 20:13:21,410 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.027817
+2026-12-12 20:13:21,410 - INFO - Started module: month_wise_bill_count.py
+2026-12-12 20:13:21,438 - INFO - Completed module: month_wise_bill_count.py
+2026-12-12 20:13:21,438 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.027613
+2026-12-12 20:13:21,438 - INFO - Started module: status_wise_bill_count.py
+2026-12-12 20:13:21,458 - INFO - Completed module: status_wise_bill_count.py
+2026-12-12 20:13:21,458 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.019587
+2026-12-12 20:13:21,458 - INFO - Started module: date_wise_bill_count.py
+2026-12-12 20:13:21,489 - INFO - Completed module: date_wise_bill_count.py
+2026-12-12 20:13:21,489 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.030996
+2026-12-12 20:13:21,489 - INFO - All billing analytics modules completed successfully.
+2026-12-12 20:13:21,555 - ERROR - Success email could not be sent.
+Traceback (most recent call last):
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\analysis.py", line 111, in main
+    send_success_email(
+    ~~~~~~~~~~~~~~~~~~^
+        start_time=start_time,
+        ^^^^^^^^^^^^^^^^^^^^^^
+        end_time=end_time
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 658, in send_success_email
+    send_email(
+    ~~~~~~~~~~^
+        subject="Billing Analytics - Success",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 182, in send_email
+    config = load_mail_config()
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 168, in load_mail_config
+    raise FileNotFoundError(
+    ...<4 lines>...
+    )
+FileNotFoundError: Email configuration not found. Configure BREVO_API_KEY, SENDER_EMAIL and RECEIVER_EMAIL in Streamlit Secrets/environment variables, or provide json/mail.json with brevo_api_key, sender_email and receiver_email.
+2026-12-12 20:15:49,070 - INFO - Billing Analytics execution started.
+2026-12-12 20:15:49,075 - INFO - Started module: date_wise_revenue.py
+2026-12-12 20:15:49,194 - INFO - Completed module: date_wise_revenue.py
+2026-12-12 20:15:49,195 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.119868
+2026-12-12 20:15:49,195 - INFO - Started module: branch_wise_revenue.py
+2026-12-12 20:15:49,245 - INFO - Completed module: branch_wise_revenue.py
+2026-12-12 20:15:49,245 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.050255
+2026-12-12 20:15:49,249 - INFO - Started module: highest_sales_return.py
+2026-12-12 20:15:49,304 - INFO - Completed module: highest_sales_return.py
+2026-12-12 20:15:49,304 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.055541
+2026-12-12 20:15:49,308 - INFO - Started module: total_bill_count.py
+2026-12-12 20:15:49,371 - INFO - Completed module: total_bill_count.py
+2026-12-12 20:15:49,372 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.063836
+2026-12-12 20:15:49,375 - INFO - Started module: branch_wise_bill_count.py
+2026-12-12 20:15:49,410 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-12 20:15:49,410 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.035010
+2026-12-12 20:15:49,411 - INFO - Started module: month_wise_bill_count.py
+2026-12-12 20:15:49,484 - INFO - Completed module: month_wise_bill_count.py
+2026-12-12 20:15:49,484 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.073281
+2026-12-12 20:15:49,487 - INFO - Started module: status_wise_bill_count.py
+2026-12-12 20:15:49,548 - INFO - Completed module: status_wise_bill_count.py
+2026-12-12 20:15:49,549 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.061445
+2026-12-12 20:15:49,549 - INFO - Started module: date_wise_bill_count.py
+2026-12-12 20:15:49,629 - INFO - Completed module: date_wise_bill_count.py
+2026-12-12 20:15:49,629 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.080110
+2026-12-12 20:15:49,629 - INFO - All billing analytics modules completed successfully.
+2026-12-12 20:15:49,637 - ERROR - Success email could not be sent.
+Traceback (most recent call last):
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\analysis.py", line 111, in main
+    send_success_email(
+    ~~~~~~~~~~~~~~~~~~^
+        start_time=start_time,
+        ^^^^^^^^^^^^^^^^^^^^^^
+        end_time=end_time
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 658, in send_success_email
+    send_email(
+    ~~~~~~~~~~^
+        subject="Billing Analytics - Success",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 182, in send_email
+    config = load_mail_config()
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 168, in load_mail_config
+    raise FileNotFoundError(
+    ...<4 lines>...
+    )
+FileNotFoundError: Email configuration not found. Configure BREVO_API_KEY, SENDER_EMAIL and RECEIVER_EMAIL in Streamlit Secrets/environment variables, or provide json/mail.json with brevo_api_key, sender_email and receiver_email.
+2026-12-12 20:19:19,282 - INFO - Billing Analytics execution started.
+2026-12-12 20:19:19,284 - INFO - Started module: date_wise_revenue.py
+2026-12-12 20:19:19,386 - INFO - Completed module: date_wise_revenue.py
+2026-12-12 20:19:19,386 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.101960
+2026-12-12 20:19:19,390 - INFO - Started module: branch_wise_revenue.py
+2026-12-12 20:19:19,445 - INFO - Completed module: branch_wise_revenue.py
+2026-12-12 20:19:19,445 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.055316
+2026-12-12 20:19:19,445 - INFO - Started module: highest_sales_return.py
+2026-12-12 20:19:19,480 - INFO - Completed module: highest_sales_return.py
+2026-12-12 20:19:19,481 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.035247
+2026-12-12 20:19:19,482 - INFO - Started module: total_bill_count.py
+2026-12-12 20:19:19,541 - INFO - Completed module: total_bill_count.py
+2026-12-12 20:19:19,542 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.059629
+2026-12-12 20:19:19,546 - INFO - Started module: branch_wise_bill_count.py
+2026-12-12 20:19:19,591 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-12 20:19:19,591 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.044831
+2026-12-12 20:19:19,596 - INFO - Started module: month_wise_bill_count.py
+2026-12-12 20:19:19,651 - INFO - Completed module: month_wise_bill_count.py
+2026-12-12 20:19:19,652 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.055838
+2026-12-12 20:19:19,660 - INFO - Started module: status_wise_bill_count.py
+2026-12-12 20:19:19,692 - INFO - Completed module: status_wise_bill_count.py
+2026-12-12 20:19:19,692 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.031777
+2026-12-12 20:19:19,693 - INFO - Started module: date_wise_bill_count.py
+2026-12-12 20:19:19,747 - INFO - Completed module: date_wise_bill_count.py
+2026-12-12 20:19:19,747 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.054714
+2026-12-12 20:19:19,747 - INFO - All billing analytics modules completed successfully.
+2026-12-12 20:19:19,751 - ERROR - Success email could not be sent.
+Traceback (most recent call last):
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\analysis.py", line 111, in main
+    send_success_email(
+    ~~~~~~~~~~~~~~~~~~^
+        start_time=start_time,
+        ^^^^^^^^^^^^^^^^^^^^^^
+        end_time=end_time
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 658, in send_success_email
+    send_email(
+    ~~~~~~~~~~^
+        subject="Billing Analytics - Success",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        html_body=html_body
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 182, in send_email
+    config = load_mail_config()
+  File "C:\Users\dhachu\OneDrive\Attachments\Desktop\bill_service_item\py_files\common_utils.py", line 168, in load_mail_config
+    raise FileNotFoundError(
+    ...<4 lines>...
+    )
+FileNotFoundError: Email configuration not found. Configure BREVO_API_KEY, SENDER_EMAIL and RECEIVER_EMAIL in Streamlit Secrets/environment variables, or provide json/mail.json with brevo_api_key, sender_email and receiver_email.
+2026-12-12 21:01:36,748 - INFO - Billing Analytics execution started.
+2026-12-12 21:01:36,751 - INFO - Started module: date_wise_revenue.py
+2026-12-12 21:01:36,881 - INFO - Completed module: date_wise_revenue.py
+2026-12-12 21:01:36,883 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.131957
+2026-12-12 21:01:36,884 - INFO - Started module: branch_wise_revenue.py
+2026-12-12 21:01:36,964 - INFO - Completed module: branch_wise_revenue.py
+2026-12-12 21:01:36,965 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.080549
+2026-12-12 21:01:36,966 - INFO - Started module: highest_sales_return.py
+2026-12-12 21:01:37,025 - INFO - Completed module: highest_sales_return.py
+2026-12-12 21:01:37,026 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.060051
+2026-12-12 21:01:37,028 - INFO - Started module: total_bill_count.py
+2026-12-12 21:01:37,043 - INFO - Completed module: total_bill_count.py
+2026-12-12 21:01:37,044 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.016423
+2026-12-12 21:01:37,046 - INFO - Started module: branch_wise_bill_count.py
+2026-12-12 21:01:37,072 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-12 21:01:37,073 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.027326
+2026-12-12 21:01:37,074 - INFO - Started module: month_wise_bill_count.py
+2026-12-12 21:01:37,111 - INFO - Completed module: month_wise_bill_count.py
+2026-12-12 21:01:37,112 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.037568
+2026-12-12 21:01:37,112 - INFO - Started module: status_wise_bill_count.py
+2026-12-12 21:01:37,138 - INFO - Completed module: status_wise_bill_count.py
+2026-12-12 21:01:37,139 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.026374
+2026-12-12 21:01:37,140 - INFO - Started module: date_wise_bill_count.py
+2026-12-12 21:01:37,184 - INFO - Completed module: date_wise_bill_count.py
+2026-12-12 21:01:37,185 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.044499
+2026-12-12 21:01:37,186 - INFO - All billing analytics modules completed successfully.
+2026-12-12 21:01:38,847 - INFO - Email sent successfully. Message ID: <202612121531.56682501629@smtp-relay.mailin.fr>
+2026-12-12 21:12:39,664 - INFO - Billing Analytics execution started.
+2026-12-12 21:12:39,666 - INFO - Started module: date_wise_revenue.py
+2026-12-12 21:12:41,124 - INFO - Completed module: date_wise_revenue.py
+2026-12-12 21:12:41,125 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:01.458661
+2026-12-12 21:12:41,125 - INFO - Started module: branch_wise_revenue.py
+2026-12-12 21:12:41,217 - INFO - Completed module: branch_wise_revenue.py
+2026-12-12 21:12:41,221 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.096195
+2026-12-12 21:12:41,221 - INFO - Started module: highest_sales_return.py
+2026-12-12 21:12:41,270 - INFO - Completed module: highest_sales_return.py
+2026-12-12 21:12:41,517 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.295527
+2026-12-12 21:12:41,517 - INFO - Started module: total_bill_count.py
+2026-12-12 21:12:41,566 - INFO - Completed module: total_bill_count.py
+2026-12-12 21:12:41,567 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.049705
+2026-12-12 21:12:41,567 - INFO - Started module: branch_wise_bill_count.py
+2026-12-12 21:12:41,597 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-12 21:12:41,597 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.029595
+2026-12-12 21:12:41,597 - INFO - Started module: month_wise_bill_count.py
+2026-12-12 21:12:41,783 - INFO - Completed module: month_wise_bill_count.py
+2026-12-12 21:12:41,784 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.186090
+2026-12-12 21:12:41,784 - INFO - Started module: status_wise_bill_count.py
+2026-12-12 21:12:41,803 - INFO - Completed module: status_wise_bill_count.py
+2026-12-12 21:12:41,803 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.018969
+2026-12-12 21:12:41,803 - INFO - Started module: date_wise_bill_count.py
+2026-12-12 21:12:41,851 - INFO - Completed module: date_wise_bill_count.py
+2026-12-12 21:12:41,851 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.048198
+2026-12-12 21:12:41,852 - INFO - All billing analytics modules completed successfully.
+2026-12-12 21:12:44,851 - INFO - Email sent successfully. Message ID: <202612121542.66602717173@smtp-relay.mailin.fr>
+2026-12-12 21:18:16,445 - INFO - Billing Analytics execution started.
+2026-12-12 21:18:16,446 - INFO - Started module: date_wise_revenue.py
+2026-12-12 21:18:16,543 - INFO - Completed module: date_wise_revenue.py
+2026-12-12 21:18:16,544 - INFO - Module: date_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.097858
+2026-12-12 21:18:16,544 - INFO - Started module: branch_wise_revenue.py
+2026-12-12 21:18:16,578 - INFO - Completed module: branch_wise_revenue.py
+2026-12-12 21:18:16,579 - INFO - Module: branch_wise_revenue.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.035107
+2026-12-12 21:18:16,579 - INFO - Started module: highest_sales_return.py
+2026-12-12 21:18:16,628 - INFO - Completed module: highest_sales_return.py
+2026-12-12 21:18:16,629 - INFO - Module: highest_sales_return.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.049816
+2026-12-12 21:18:16,629 - INFO - Started module: total_bill_count.py
+2026-12-12 21:18:16,658 - INFO - Completed module: total_bill_count.py
+2026-12-12 21:18:16,658 - INFO - Module: total_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.028540
+2026-12-12 21:18:16,658 - INFO - Started module: branch_wise_bill_count.py
+2026-12-12 21:18:16,689 - INFO - Completed module: branch_wise_bill_count.py
+2026-12-12 21:18:16,689 - INFO - Module: branch_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.031386
+2026-12-12 21:18:16,690 - INFO - Started module: month_wise_bill_count.py
+2026-12-12 21:18:16,728 - INFO - Completed module: month_wise_bill_count.py
+2026-12-12 21:18:16,729 - INFO - Module: month_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.039087
+2026-12-12 21:18:16,729 - INFO - Started module: status_wise_bill_count.py
+2026-12-12 21:18:16,755 - INFO - Completed module: status_wise_bill_count.py
+2026-12-12 21:18:16,755 - INFO - Module: status_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.026015
+2026-12-12 21:18:16,755 - INFO - Started module: date_wise_bill_count.py
+2026-12-12 21:18:16,813 - INFO - Completed module: date_wise_bill_count.py
+2026-12-12 21:18:16,813 - INFO - Module: date_wise_bill_count.py | Status: SUCCESS | Rows loaded: 6000 | Runtime: 0:00:00.058086
+2026-12-12 21:18:16,813 - INFO - All billing analytics modules completed successfully.
+2026-12-12 21:18:18,107 - INFO - Email sent successfully. Message ID: <202612121548.59288004213@smtp-relay.mailin.fr>
